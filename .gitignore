@@ -59,3 +59,10 @@ reports/**/test_predictions.csv
 !data/processed/
 !data/processed/monthly_forecasting_validation_summary.csv
 !reports/monthly_forecasting_metadata_experiments/test_predictions.csv
+
+# Keep generated forecasting datasets out of Git
+data/processed/*.csv
+!data/processed/monthly_forecasting_validation_summary.csv
+
+# Local backup created during model package migration
+models/monthly_forecasting_production/*_before_package_migration.joblib

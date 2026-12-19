@@ -7,15 +7,15 @@ from typing import Dict, List, Optional, Union
 import numpy as np
 import pandas as pd
 
-from src.launch_advisor import monthly_forecasting_data as legacy_data
-from src.launch_advisor.data_preparation import (
+from src.steam_ccu import monthly_forecasting_data as legacy_data
+from src.steam_ccu.data_preparation import (
     GAMES_PATH,
     MONTHLY_PATH,
     PROCESSED_PATH,
     load_games,
     load_monthly_players,
 )
-from src.launch_advisor.monthly_forecasting_features import (
+from src.steam_ccu.monthly_forecasting_features import (
     FEATURE_CONFIGURATIONS as SHARED_FEATURE_CONFIGURATIONS,
     build_monthly_feature_history,
 )

@@ -8,12 +8,12 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-from src.launch_advisor.monthly_forecasting_features import (
+from src.steam_ccu.monthly_forecasting_features import (
     BEHAVIORAL_FEATURES,
     FEATURE_CONFIGURATIONS as SHARED_FEATURE_CONFIGURATIONS,
 )
-from src.launch_advisor import monthly_forecasting_training_data as training_data_module
-from src.launch_advisor.monthly_forecasting_training_data import (
+from src.steam_ccu import monthly_forecasting_training_data as training_data_module
+from src.steam_ccu.monthly_forecasting_training_data import (
     DATASET_COLUMNS,
     DATASET_PATH,
     FEATURE_CONFIGURATIONS,

@@ -24,7 +24,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.ensemble import RandomForestRegressor
 
-from src.launch_advisor import monthly_forecasting_models as shared
+from src.steam_ccu import monthly_forecasting_models as shared
 
 
 PROJECT_ROOT = shared.PROJECT_ROOT

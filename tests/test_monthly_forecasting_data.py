@@ -4,7 +4,7 @@ import unittest
 
 import pandas as pd
 
-from src.launch_advisor.monthly_forecasting_data import (
+from src.steam_ccu.monthly_forecasting_data import (
     _calendar_month_age,
     build_monthly_forecasting_dataset,
 )

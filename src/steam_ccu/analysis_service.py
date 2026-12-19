@@ -10,7 +10,7 @@ from typing import Dict, List, Optional, Tuple, Union
 import numpy as np
 import pandas as pd
 
-from src.launch_advisor.overview_service import (
+from src.steam_ccu.overview_service import (
     ChronologicalSplitSummary,
     CcuDistribution,
     DatasetStatistics,

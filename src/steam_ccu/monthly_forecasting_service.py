@@ -10,7 +10,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from src.launch_advisor.monthly_forecasting_features import build_monthly_features
+from src.steam_ccu.monthly_forecasting_features import build_monthly_features
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]

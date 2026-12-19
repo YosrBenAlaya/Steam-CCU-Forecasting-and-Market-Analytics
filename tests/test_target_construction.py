@@ -4,7 +4,7 @@ import unittest
 
 import pandas as pd
 
-from src.launch_advisor.target_construction import build_targets
+from src.steam_ccu.target_construction import build_targets
 
 
 def _game(app_id, release_date, name=None):

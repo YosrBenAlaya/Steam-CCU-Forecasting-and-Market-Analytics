@@ -6,13 +6,13 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 import pandas as pd
 
-from src.launch_advisor.api import app
-from src.launch_advisor.game_recommendations import build_recommendation_catalog
+from src.steam_ccu.api import app
+from src.steam_ccu.game_recommendations import build_recommendation_catalog
 
 
 client = TestClient(app)
-CATALOG_PATH = "src.launch_advisor.api.get_recommendation_catalog"
-PREDICT_PATH = "src.launch_advisor.api.predict_next_month_ccu"
+CATALOG_PATH = "src.steam_ccu.api.get_recommendation_catalog"
+PREDICT_PATH = "src.steam_ccu.api.predict_next_month_ccu"
 
 
 def _synthetic_catalog():

@@ -9,7 +9,7 @@ from typing import Dict, List, Optional, Tuple, Union
 
 import pandas as pd
 
-from src.launch_advisor.monthly_forecasting_service import (
+from src.steam_ccu.monthly_forecasting_service import (
     load_production_predictor,
 )
 

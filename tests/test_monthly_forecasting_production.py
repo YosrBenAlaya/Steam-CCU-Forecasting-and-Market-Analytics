@@ -7,11 +7,11 @@ import numpy as np
 import pandas as pd
 from sklearn.pipeline import Pipeline
 
-from src.launch_advisor.monthly_forecasting_features import (
+from src.steam_ccu.monthly_forecasting_features import (
     FEATURE_CONFIGURATIONS,
     MonthlyFeatureResult,
 )
-from src.launch_advisor.monthly_forecasting_production import (
+from src.steam_ccu.monthly_forecasting_production import (
     EXTRA_TREES_PARAMETERS,
     FEATURE_CONFIGURATION,
     MINIMUM_HISTORY_MONTHS,
@@ -119,7 +119,7 @@ class MonthlyForecastingProductionTests(unittest.TestCase):
         pipeline = _RecordingPipeline([np.inf])
         predictor = ProductionForecastingPredictor(pipeline, 496360)
         with patch(
-            "src.launch_advisor.monthly_forecasting_production.np.expm1",
+            "src.steam_ccu.monthly_forecasting_production.np.expm1",
             side_effect=lambda values: np.array([np.inf]),
         ):
             with self.assertRaisesRegex(ValueError, "non-finite"):

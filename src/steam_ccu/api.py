@@ -12,8 +12,8 @@ from pydantic import (
     StrictStr,
 )
 
-from src.launch_advisor.analysis_service import get_analysis_summary
-from src.launch_advisor.game_recommendations import (
+from src.steam_ccu.analysis_service import get_analysis_summary
+from src.steam_ccu.game_recommendations import (
     ComparisonPeriod,
     GameProfileInput,
     GameRecord,
@@ -24,10 +24,10 @@ from src.launch_advisor.game_recommendations import (
     recommend_for_profile,
     recommend_similar_games,
 )
-from src.launch_advisor.monthly_forecasting_service import (
+from src.steam_ccu.monthly_forecasting_service import (
     predict_next_month_ccu,
 )
-from src.launch_advisor.overview_service import get_overview_summary
+from src.steam_ccu.overview_service import get_overview_summary
 
 
 class MonthlyObservationRequest(BaseModel):

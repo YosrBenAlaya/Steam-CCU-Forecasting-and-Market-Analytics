@@ -7,7 +7,7 @@ from typing import Dict, List, Optional, Union
 import numpy as np
 import pandas as pd
 
-from src.launch_advisor.target_construction import (
+from src.steam_ccu.target_construction import (
     TargetConstructionResult,
     build_targets,
 )
@@ -423,7 +423,7 @@ def run_preparation(
 
 
 def main() -> None:
-    """Run from the project root with ``python -m src.launch_advisor.data_preparation``."""
+    """Run from the project root with ``python -m src.steam_ccu.data_preparation``."""
     result = run_preparation()
     print(f"Eligible targets saved: {len(result.eligible_targets):,}")
     print(result.validation_summary.loc[

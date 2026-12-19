@@ -12,7 +12,7 @@ from typing import Dict, Iterable, List, Literal, Optional, Sequence, Tuple, Uni
 import numpy as np
 import pandas as pd
 
-from src.launch_advisor.data_preparation import GAMES_PATH, MONTHLY_PATH
+from src.steam_ccu.data_preparation import GAMES_PATH, MONTHLY_PATH
 
 
 GAME_CATALOG_COLUMNS = ("AppID", "Name", "Genres", "Categories", "Tags")

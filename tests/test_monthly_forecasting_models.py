@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from pandas.testing import assert_frame_equal
 
-from src.launch_advisor.monthly_forecasting_models import (
+from src.steam_ccu.monthly_forecasting_models import (
     CandidateSpec,
     FEATURE_COLUMNS,
     ML_ONLY_MODEL_DIR,
@@ -364,7 +364,7 @@ class MonthlyForecastingModelTests(unittest.TestCase):
         )
         self.assertEqual(status, "not tested by request")
 
-    @patch("src.launch_advisor.monthly_forecasting_models._load_xgboost_regressor")
+    @patch("src.steam_ccu.monthly_forecasting_models._load_xgboost_regressor")
     def test_ml_candidate_count_includes_xgboost_only_when_available(
         self,
         load_xgboost,

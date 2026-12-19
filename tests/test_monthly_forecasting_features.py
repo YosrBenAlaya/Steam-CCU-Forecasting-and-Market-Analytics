@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from src.launch_advisor.monthly_forecasting_features import (
+from src.steam_ccu.monthly_forecasting_features import (
     ALL_FEATURES,
     CORE_FEATURES,
     FEATURE_CONFIGURATIONS,

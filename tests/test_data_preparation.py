@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.launch_advisor.data_preparation import load_games, run_preparation
+from src.steam_ccu.data_preparation import load_games, run_preparation
 
 
 class DataPreparationTests(unittest.TestCase):

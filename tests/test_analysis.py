@@ -7,18 +7,18 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from src.launch_advisor.analysis_service import (
+from src.steam_ccu.analysis_service import (
     clear_analysis_caches,
     get_analysis_summary,
 )
-from src.launch_advisor.api import app
+from src.steam_ccu.api import app
 
 
 client = TestClient(app)
 LOAD_PREDICTOR_PATH = (
-    "src.launch_advisor.overview_service.load_production_predictor"
+    "src.steam_ccu.overview_service.load_production_predictor"
 )
-ANALYSIS_SERVICE_PATH = "src.launch_advisor.api.get_analysis_summary"
+ANALYSIS_SERVICE_PATH = "src.steam_ccu.api.get_analysis_summary"
 
 
 class _FakePredictor:

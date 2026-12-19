@@ -7,7 +7,7 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-from src.launch_advisor.monthly_forecasting_service import (
+from src.steam_ccu.monthly_forecasting_service import (
     MINIMUM_HISTORY_MONTHS,
     predict_next_month_ccu,
 )
@@ -41,7 +41,7 @@ class MonthlyForecastingServiceTests(unittest.TestCase):
         months = _recent_months(6)
         expected_target = str(pd.Period(months[-1], freq="M") + 1)
         with patch(
-            "src.launch_advisor.monthly_forecasting_service.load_production_predictor",
+            "src.steam_ccu.monthly_forecasting_service.load_production_predictor",
             return_value=predictor,
         ):
             result = predict_next_month_ccu(
@@ -60,7 +60,7 @@ class MonthlyForecastingServiceTests(unittest.TestCase):
         months = _recent_months(6)
         expected_target = str(pd.Period(months[-1], freq="M") + 1)
         with patch(
-            "src.launch_advisor.monthly_forecasting_service.load_production_predictor",
+            "src.steam_ccu.monthly_forecasting_service.load_production_predictor",
             return_value=predictor,
         ):
             result = predict_next_month_ccu(
@@ -75,7 +75,7 @@ class MonthlyForecastingServiceTests(unittest.TestCase):
     def test_rejects_past_month_prediction_window(self):
         predictor = _Predictor(75.0)
         with patch(
-            "src.launch_advisor.monthly_forecasting_service.load_production_predictor",
+            "src.steam_ccu.monthly_forecasting_service.load_production_predictor",
             return_value=predictor,
         ):
             with self.assertRaisesRegex(ValueError, "future calendar month"):
@@ -98,7 +98,7 @@ class MonthlyForecastingServiceTests(unittest.TestCase):
         anchor = pd.Period(date.today(), freq="M")
         future_months = [str(anchor - 4 + offset) for offset in range(6)]
         with patch(
-            "src.launch_advisor.monthly_forecasting_service.load_production_predictor",
+            "src.steam_ccu.monthly_forecasting_service.load_production_predictor",
             return_value=_Predictor(75.0),
         ):
             with self.assertRaisesRegex(ValueError, "cannot extend beyond"):
@@ -110,7 +110,7 @@ class MonthlyForecastingServiceTests(unittest.TestCase):
     def test_latest_zero_history_is_valid(self):
         predictor = _Predictor(0.0)
         with patch(
-            "src.launch_advisor.monthly_forecasting_service.load_production_predictor",
+            "src.steam_ccu.monthly_forecasting_service.load_production_predictor",
             return_value=predictor,
         ):
             result = predict_next_month_ccu(
@@ -123,7 +123,7 @@ class MonthlyForecastingServiceTests(unittest.TestCase):
 
     def test_fewer_than_six_consecutive_observations_is_rejected(self):
         with patch(
-            "src.launch_advisor.monthly_forecasting_service.load_production_predictor",
+            "src.steam_ccu.monthly_forecasting_service.load_production_predictor",
             return_value=_Predictor(10.0),
         ):
             with self.assertRaisesRegex(ValueError, "six consecutive"):
@@ -138,7 +138,7 @@ class MonthlyForecastingServiceTests(unittest.TestCase):
             ["2024-01", "2024-02", "2024-03", "2024-04", "2024-05", "2024-07"],
         )
         with patch(
-            "src.launch_advisor.monthly_forecasting_service.load_production_predictor",
+            "src.steam_ccu.monthly_forecasting_service.load_production_predictor",
             return_value=_Predictor(60.0),
         ):
             with self.assertRaisesRegex(ValueError, "six consecutive"):
@@ -171,7 +171,7 @@ class MonthlyForecastingServiceTests(unittest.TestCase):
             [10, 20, 30, 40, 50, np.nan],
         )
         with patch(
-            "src.launch_advisor.monthly_forecasting_service.load_production_predictor",
+            "src.steam_ccu.monthly_forecasting_service.load_production_predictor",
             return_value=_Predictor(50.0),
         ):
             with self.assertRaisesRegex(ValueError, "six consecutive"):
@@ -189,7 +189,7 @@ class MonthlyForecastingServiceTests(unittest.TestCase):
     def test_next_month_and_result_fields_are_correct(self):
         predictor = _Predictor(88.0)
         with patch(
-            "src.launch_advisor.monthly_forecasting_service.load_production_predictor",
+            "src.steam_ccu.monthly_forecasting_service.load_production_predictor",
             return_value=predictor,
         ):
             result = predict_next_month_ccu(
@@ -220,7 +220,7 @@ class MonthlyForecastingServiceTests(unittest.TestCase):
         observations = _history([10, 20, 30, 40, 50, 60])
 
         with patch(
-            "src.launch_advisor.monthly_forecasting_service.load_production_predictor",
+            "src.steam_ccu.monthly_forecasting_service.load_production_predictor",
             return_value=predictor,
         ):
             result = predict_next_month_ccu("Unknown Steam Game", observations)

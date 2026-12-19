@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from src.launch_advisor.data_preparation import load_games
+from src.steam_ccu.data_preparation import load_games
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -1557,7 +1557,7 @@ def write_eda_report(
         "Run from the project root:",
         "",
         "```powershell",
-        "python -m src.launch_advisor.eda",
+        "python -m src.steam_ccu.eda",
         "```",
         "",
         "The workflow uses pandas, NumPy, Matplotlib, and SciPy. It loads Dataset 1 with "
@@ -1880,7 +1880,7 @@ def run_eda(
 
 
 def main() -> None:
-    """Run from the project root with ``python -m src.launch_advisor.eda``."""
+    """Run from the project root with ``python -m src.steam_ccu.eda``."""
     run_eda()
 
 

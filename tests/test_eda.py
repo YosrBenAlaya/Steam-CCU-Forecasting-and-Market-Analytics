@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from src.launch_advisor.eda import (
+from src.steam_ccu.eda import (
     build_eda_tables,
     calculate_iqr_outliers,
     calculate_target_distribution,

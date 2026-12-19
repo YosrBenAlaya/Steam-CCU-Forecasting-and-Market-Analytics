@@ -19,9 +19,9 @@ from sklearn.ensemble import (
 )
 from sklearn.pipeline import Pipeline
 
-from src.launch_advisor import monthly_forecasting_models as shared
-from src.launch_advisor import monthly_forecasting_residual_models as residual
-from src.launch_advisor.monthly_forecasting_features import (
+from src.steam_ccu import monthly_forecasting_models as shared
+from src.steam_ccu import monthly_forecasting_residual_models as residual
+from src.steam_ccu.monthly_forecasting_features import (
     BEHAVIORAL_FEATURES,
     FEATURE_CONFIGURATIONS as SHARED_FEATURE_CONFIGURATIONS,
     INPUT_SEASONALITY_FEATURES,

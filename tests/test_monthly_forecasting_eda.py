@@ -5,7 +5,7 @@ import unittest
 import pandas as pd
 from pandas.testing import assert_frame_equal
 
-from src.launch_advisor.monthly_forecasting_eda import (
+from src.steam_ccu.monthly_forecasting_eda import (
     build_eda_tables,
 )
 

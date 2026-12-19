@@ -21,7 +21,7 @@ from sklearn.ensemble import (
 from sklearn.linear_model import Ridge
 from sklearn.pipeline import Pipeline
 
-from src.launch_advisor import monthly_forecasting_models as shared
+from src.steam_ccu import monthly_forecasting_models as shared
 
 
 PROJECT_ROOT = shared.PROJECT_ROOT

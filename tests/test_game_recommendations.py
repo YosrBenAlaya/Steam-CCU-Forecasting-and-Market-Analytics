@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 import pandas as pd
 
-from src.launch_advisor.game_recommendations import (
+from src.steam_ccu.game_recommendations import (
     GameProfileInput,
     MonthlyCcuPoint,
     build_recommendation_catalog,
@@ -265,9 +265,9 @@ class GameRecommendationsTests(unittest.TestCase):
                 )
 
                 with patch(
-                    "src.launch_advisor.game_recommendations._load_games_for_catalog",
+                    "src.steam_ccu.game_recommendations._load_games_for_catalog",
                     wraps=__import__(
-                        "src.launch_advisor.game_recommendations",
+                        "src.steam_ccu.game_recommendations",
                         fromlist=["_load_games_for_catalog"],
                     )._load_games_for_catalog,
                 ) as load_games_spy:

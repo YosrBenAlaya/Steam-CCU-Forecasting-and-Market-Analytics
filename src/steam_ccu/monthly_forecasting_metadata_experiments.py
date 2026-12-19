@@ -17,10 +17,10 @@ from sklearn.ensemble import ExtraTreesRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 
-from src.launch_advisor import monthly_forecasting_models as shared
-from src.launch_advisor.data_preparation import GAMES_PATH, load_games
-from src.launch_advisor.monthly_forecasting_features import FEATURE_CONFIGURATIONS
-from src.launch_advisor.monthly_forecasting_production import EXTRA_TREES_PARAMETERS
+from src.steam_ccu import monthly_forecasting_models as shared
+from src.steam_ccu.data_preparation import GAMES_PATH, load_games
+from src.steam_ccu.monthly_forecasting_features import FEATURE_CONFIGURATIONS
+from src.steam_ccu.monthly_forecasting_production import EXTRA_TREES_PARAMETERS
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]

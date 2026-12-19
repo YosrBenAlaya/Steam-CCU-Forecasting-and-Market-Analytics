@@ -6,7 +6,7 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-from src.launch_advisor.monthly_forecasting_metadata_experiments import (
+from src.steam_ccu.monthly_forecasting_metadata_experiments import (
     BASELINE_FEATURES,
     CONFIGURATION_METADATA_FIELDS,
     add_metadata_features,

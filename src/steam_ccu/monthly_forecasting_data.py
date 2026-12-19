@@ -7,7 +7,7 @@ from typing import Dict, List, Optional, Union
 import numpy as np
 import pandas as pd
 
-from src.launch_advisor.data_preparation import (
+from src.steam_ccu.data_preparation import (
     GAMES_PATH,
     MONTHLY_PATH,
     PROCESSED_PATH,
@@ -702,7 +702,7 @@ def run_monthly_forecasting_data(
 
 
 def main() -> None:
-    """Run from the project root using ``python -m src.launch_advisor.monthly_forecasting_data``."""
+    """Run from the project root using ``python -m src.steam_ccu.monthly_forecasting_data``."""
     result = run_monthly_forecasting_data()
     print(f"Monthly forecasting rows saved: {len(result.dataset):,}")
     print(result.validation_summary.to_string(index=False))

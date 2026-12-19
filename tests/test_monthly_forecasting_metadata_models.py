@@ -9,8 +9,8 @@ import numpy as np
 import pandas as pd
 from scipy.sparse import issparse
 
-from src.launch_advisor import monthly_forecasting_models as shared
-from src.launch_advisor import monthly_forecasting_metadata_models as metadata
+from src.steam_ccu import monthly_forecasting_models as shared
+from src.steam_ccu import monthly_forecasting_metadata_models as metadata
 
 
 def _previous_month(month_text):
@@ -299,7 +299,7 @@ class MonthlyForecastingMetadataModelTests(unittest.TestCase):
         self.assertEqual(status, "not checked")
 
     @patch(
-        "src.launch_advisor.monthly_forecasting_metadata_models."
+        "src.steam_ccu.monthly_forecasting_metadata_models."
         "_load_xgboost_regressor"
     )
     def test_xgboost_adds_two_candidates_when_available(self, load_xgboost):

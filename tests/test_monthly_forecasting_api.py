@@ -5,11 +5,11 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from src.launch_advisor.api import app
+from src.steam_ccu.api import app
 
 
 client = TestClient(app)
-SERVICE_PATH = "src.launch_advisor.api.predict_next_month_ccu"
+SERVICE_PATH = "src.steam_ccu.api.predict_next_month_ccu"
 
 
 def _request_body():
