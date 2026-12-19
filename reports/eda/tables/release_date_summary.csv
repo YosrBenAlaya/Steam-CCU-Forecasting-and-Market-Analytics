@@ -1,0 +1,2 @@
+valid_release_dates,unparseable_release_dates,earliest_release_date,latest_release_date,unique_release_years,unique_release_months,automatic_future_release_cutoff_applied
+5482,0,2012-06-06,2025-08-14,14,12,False

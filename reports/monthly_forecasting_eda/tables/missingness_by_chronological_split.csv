@@ -1,0 +1,141 @@
+split,feature,row_count,missing_count,missing_percent
+Training,AppID,497664,0,0.0
+Training,Name,497664,0,0.0
+Training,input_month,497664,0,0.0
+Training,target_month,497664,0,0.0
+Training,input_avg_players,497664,0,0.0
+Training,lag_1_avg_players,497664,12122,2.4357799639917697
+Training,change_1m,497664,12122,2.4357799639917697
+Training,pct_change_1m,497664,12768,2.565586419753086
+Training,mean_avg_players_2m,497664,12122,2.4357799639917697
+Training,mean_avg_players_3m,497664,22056,4.431905864197531
+Training,trend_avg_players_3m,497664,22056,4.431905864197531
+Training,historical_max_peak_players,497664,0,0.0
+Training,game_age_months,497664,28709,5.768751607510288
+Training,months_since_first_observed_ccu,497664,0,0.0
+Training,release_year,497664,28709,5.768751607510288
+Training,input_month_sin,497664,0,0.0
+Training,input_month_cos,497664,0,0.0
+Training,input_before_release_month,497664,28709,5.768751607510288
+Training,metadata_match,497664,0,0.0
+Training,Release date,497664,28709,5.768751607510288
+Training,first_observed_month,497664,0,0.0
+Training,Genres,497664,29793,5.98656925154321
+Training,Categories,497664,32833,6.597423161008231
+Training,Price,497664,28709,5.768751607510288
+Training,Windows,497664,28709,5.768751607510288
+Training,Mac,497664,28709,5.768751607510288
+Training,Linux,497664,28709,5.768751607510288
+Training,Required age,497664,28709,5.768751607510288
+Training,Supported languages,497664,28709,5.768751607510288
+Training,Full audio languages,497664,28709,5.768751607510288
+Training,Developers,497664,30745,6.177862975823046
+Training,Developer count,497664,30745,6.177862975823046
+Training,Publishers,497664,34968,7.026427469135802
+Training,Publisher count,497664,34968,7.026427469135802
+Training,target_avg_players,497664,0,0.0
+Validation,AppID,47743,0,0.0
+Validation,Name,47743,0,0.0
+Validation,input_month,47743,0,0.0
+Validation,target_month,47743,0,0.0
+Validation,input_avg_players,47743,0,0.0
+Validation,lag_1_avg_players,47743,928,1.9437404436252435
+Validation,change_1m,47743,928,1.9437404436252435
+Validation,pct_change_1m,47743,928,1.9437404436252435
+Validation,mean_avg_players_2m,47743,928,1.9437404436252435
+Validation,mean_avg_players_3m,47743,1512,3.166956412458371
+Validation,trend_avg_players_3m,47743,1512,3.166956412458371
+Validation,historical_max_peak_players,47743,0,0.0
+Validation,game_age_months,47743,2227,4.664558155122217
+Validation,months_since_first_observed_ccu,47743,0,0.0
+Validation,release_year,47743,2227,4.664558155122217
+Validation,input_month_sin,47743,0,0.0
+Validation,input_month_cos,47743,0,0.0
+Validation,input_before_release_month,47743,2227,4.664558155122217
+Validation,metadata_match,47743,0,0.0
+Validation,Release date,47743,2227,4.664558155122217
+Validation,first_observed_month,47743,0,0.0
+Validation,Genres,47743,2326,4.871918396414134
+Validation,Categories,47743,2619,5.485620928722535
+Validation,Price,47743,2227,4.664558155122217
+Validation,Windows,47743,2227,4.664558155122217
+Validation,Mac,47743,2227,4.664558155122217
+Validation,Linux,47743,2227,4.664558155122217
+Validation,Required age,47743,2227,4.664558155122217
+Validation,Supported languages,47743,2227,4.664558155122217
+Validation,Full audio languages,47743,2227,4.664558155122217
+Validation,Developers,47743,2375,4.974551243114174
+Validation,Developer count,47743,2375,4.974551243114174
+Validation,Publishers,47743,2663,5.577781035963388
+Validation,Publisher count,47743,2663,5.577781035963388
+Validation,target_avg_players,47743,0,0.0
+Test,AppID,45124,0,0.0
+Test,Name,45124,0,0.0
+Test,input_month,45124,0,0.0
+Test,target_month,45124,0,0.0
+Test,input_avg_players,45124,0,0.0
+Test,lag_1_avg_players,45124,992,2.198386667848595
+Test,change_1m,45124,992,2.198386667848595
+Test,pct_change_1m,45124,992,2.198386667848595
+Test,mean_avg_players_2m,45124,992,2.198386667848595
+Test,mean_avg_players_3m,45124,1644,3.643294034216825
+Test,trend_avg_players_3m,45124,1644,3.643294034216825
+Test,historical_max_peak_players,45124,0,0.0
+Test,game_age_months,45124,1920,4.254941937771474
+Test,months_since_first_observed_ccu,45124,0,0.0
+Test,release_year,45124,1920,4.254941937771474
+Test,input_month_sin,45124,0,0.0
+Test,input_month_cos,45124,0,0.0
+Test,input_before_release_month,45124,1920,4.254941937771474
+Test,metadata_match,45124,0,0.0
+Test,Release date,45124,1920,4.254941937771474
+Test,first_observed_month,45124,0,0.0
+Test,Genres,45124,2002,4.436663416363798
+Test,Categories,45124,2273,5.037230741955501
+Test,Price,45124,1920,4.254941937771474
+Test,Windows,45124,1920,4.254941937771474
+Test,Mac,45124,1920,4.254941937771474
+Test,Linux,45124,1920,4.254941937771474
+Test,Required age,45124,1920,4.254941937771474
+Test,Supported languages,45124,1920,4.254941937771474
+Test,Full audio languages,45124,1920,4.254941937771474
+Test,Developers,45124,2057,4.5585497739562095
+Test,Developer count,45124,2057,4.5585497739562095
+Test,Publishers,45124,2295,5.085985284992465
+Test,Publisher count,45124,2295,5.085985284992465
+Test,target_avg_players,45124,0,0.0
+Unassigned,AppID,0,0,
+Unassigned,Name,0,0,
+Unassigned,input_month,0,0,
+Unassigned,target_month,0,0,
+Unassigned,input_avg_players,0,0,
+Unassigned,lag_1_avg_players,0,0,
+Unassigned,change_1m,0,0,
+Unassigned,pct_change_1m,0,0,
+Unassigned,mean_avg_players_2m,0,0,
+Unassigned,mean_avg_players_3m,0,0,
+Unassigned,trend_avg_players_3m,0,0,
+Unassigned,historical_max_peak_players,0,0,
+Unassigned,game_age_months,0,0,
+Unassigned,months_since_first_observed_ccu,0,0,
+Unassigned,release_year,0,0,
+Unassigned,input_month_sin,0,0,
+Unassigned,input_month_cos,0,0,
+Unassigned,input_before_release_month,0,0,
+Unassigned,metadata_match,0,0,
+Unassigned,Release date,0,0,
+Unassigned,first_observed_month,0,0,
+Unassigned,Genres,0,0,
+Unassigned,Categories,0,0,
+Unassigned,Price,0,0,
+Unassigned,Windows,0,0,
+Unassigned,Mac,0,0,
+Unassigned,Linux,0,0,
+Unassigned,Required age,0,0,
+Unassigned,Supported languages,0,0,
+Unassigned,Full audio languages,0,0,
+Unassigned,Developers,0,0,
+Unassigned,Developer count,0,0,
+Unassigned,Publishers,0,0,
+Unassigned,Publisher count,0,0,
+Unassigned,target_avg_players,0,0,

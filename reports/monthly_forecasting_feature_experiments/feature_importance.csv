@@ -1,0 +1,10 @@
+feature,importance,model_name,feature_configuration
+input_avg_players,0.33206842623812577,Extra Trees,core_prediction_seasonality
+mean_avg_players_3m,0.24504771701497696,Extra Trees,core_prediction_seasonality
+lag_1_avg_players,0.21680178023731447,Extra Trees,core_prediction_seasonality
+mean_avg_players_2m,0.1955094699321125,Extra Trees,core_prediction_seasonality
+trend_avg_players_3m,0.005018441349882841,Extra Trees,core_prediction_seasonality
+change_1m,0.003375565290954109,Extra Trees,core_prediction_seasonality
+pct_change_1m,0.0011637854881273678,Extra Trees,core_prediction_seasonality
+prediction_month_cos,0.0006949018060158667,Extra Trees,core_prediction_seasonality
+prediction_month_sin,0.00031991264249006505,Extra Trees,core_prediction_seasonality

@@ -1,0 +1,8 @@
+configuration,eligible_row_count,eligible_game_count,dropped_row_count,dropped_game_count,metadata_fields,training_rows,validation_rows,validation_games,test_rows
+baseline,538735,6317,0,0,None,451062,45298,3996,42375
+genres,507491,5968,31244,349,Genres,423801,43132,3798,40558
+price_f2p,508667,5978,30068,339,Price; free_to_play,424815,43219,3807,40633
+categories,504281,5924,34454,393,Categories,421121,42857,3773,40303
+genres_price_f2p_categories,503105,5914,35630,403,Genres; Categories; Price; free_to_play,420107,42770,3764,40228
+all_useful_metadata,503105,5914,35630,403,Genres; Categories; Price; free_to_play; Windows; Mac; Linux; Required age,420107,42770,3764,40228
+release_date_game_age,508667,5978,30068,339,game_age_months,424815,43219,3807,40633

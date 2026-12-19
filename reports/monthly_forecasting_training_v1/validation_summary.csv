@@ -1,0 +1,23 @@
+check,value,details
+monthly_observation_rows,612265,Raw Dataset 2 rows.
+invalid_monthly_appid_rows,0,Rows with an invalid or non-integer steam_appid.
+invalid_month_rows,0,Rows with an invalid Dataset 2 month label.
+missing_or_invalid_avg_players_rows,0,"Missing values are unobserved, not zero; invalid values are excluded."
+duplicate_appid_month_groups,0,All rows for an ambiguous AppID/month key are excluded.
+valid_average_observations,612265,"Unique, finite, nonnegative Dataset 2 averages; zero is valid."
+games_with_valid_average_observations,6729,Games with at least one valid observation; first such month is the operational start.
+valid_input_months,612265,Input rows with a valid average after duplicate-key removal.
+inputs_meeting_minimum_consecutive_history,546900,Inputs with at least 6 consecutive observations through input month.
+eligible_training_examples,538735,Eligible inputs with a valid target in the exact next calendar month.
+unique_training_games,6317,Distinct AppIDs represented in eligible examples.
+zero_target_count,250,Genuine zero targets retained.
+metadata_matched_games,6372,Valid Dataset 2 AppIDs with an unambiguous Dataset 1 match.
+games_without_metadata_match,357,Dataset 2 games retained without a Dataset 1 match.
+issue_metadata_not_found,357,Count of corresponding validation issue rows.
+issue_missing_next_calendar_month,4382,Count of corresponding validation issue rows.
+issue_no_next_month_target,3783,Count of corresponding validation issue rows.
+ambiguous_target_month_inputs,0,Eligible inputs without an exact valid next-month target.
+invalid_next_month_average_inputs,0,Eligible inputs without an exact valid next-month target.
+internal_missing_next_month_inputs,4382,Eligible inputs without an exact valid next-month target.
+final_observations_without_next_month_target,3783,Eligible inputs without an exact valid next-month target.
+inputs_below_minimum_consecutive_history,65365,Valid input observations with fewer than 6 consecutive months.

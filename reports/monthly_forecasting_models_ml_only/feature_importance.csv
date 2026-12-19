@@ -1,0 +1,12 @@
+feature,importance,model_name
+input_avg_players,0.6470589053820628,Random Forest
+mean_avg_players_2m,0.2521790078179558,Random Forest
+mean_avg_players_3m,0.07439228493754108,Random Forest
+lag_1_avg_players,0.01984942477610956,Random Forest
+months_since_first_observed_ccu,0.0013789358671797455,Random Forest
+historical_max_peak_players,0.0013405432508943953,Random Forest
+trend_avg_players_3m,0.0010544672542086994,Random Forest
+pct_change_1m,0.0008446274111148384,Random Forest
+input_month_cos,0.0007283497045538514,Random Forest
+change_1m,0.0005978020935462918,Random Forest
+input_month_sin,0.0005756515048330912,Random Forest

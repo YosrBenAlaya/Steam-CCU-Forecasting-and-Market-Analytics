@@ -1,0 +1,12 @@
+feature,importance,model_name
+trend_avg_players_3m,0.15302449910078553,Extra Trees
+change_1m,0.1301925987003963,Extra Trees
+input_avg_players,0.12683769804014414,Extra Trees
+mean_avg_players_2m,0.09595391575976193,Extra Trees
+lag_1_avg_players,0.08806041793997381,Extra Trees
+pct_change_1m,0.07365020501772238,Extra Trees
+historical_max_peak_players,0.07075311580425506,Extra Trees
+mean_avg_players_3m,0.06896213659753318,Extra Trees
+months_since_first_observed_ccu,0.06846956615591522,Extra Trees
+input_month_sin,0.06659876692345587,Extra Trees
+input_month_cos,0.05749707996005663,Extra Trees

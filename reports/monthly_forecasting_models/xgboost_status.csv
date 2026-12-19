@@ -1,0 +1,2 @@
+package,status
+xgboost,not tested: XGBoost unavailable or incompatible (No module named 'xgboost')

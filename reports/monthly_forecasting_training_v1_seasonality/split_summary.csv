@@ -1,0 +1,4 @@
+split,target_month_start,target_month_end,row_count,game_count
+training,,2023-09,451062,6281
+validation,2023-10,2024-09,45298,3996
+test,2024-10,2025-09,42375,3817

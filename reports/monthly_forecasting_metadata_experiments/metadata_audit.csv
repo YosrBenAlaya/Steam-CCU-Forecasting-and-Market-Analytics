@@ -1,0 +1,11 @@
+field,availability_percent,missing_percent,distinct_values,type,client_supplied_reliably,leakage_risk
+Price,94.41877732094629,5.58122267905371,250,numeric,Yes,Current snapshot; price/platforms may change
+Genres,94.20048818064541,5.799511819354599,28,multi-label,Yes,Low to moderate if snapshot is treated as launch-time
+Categories,93.60464792523226,6.395352074767743,58,multi-label,Yes,Low to moderate if snapshot is treated as launch-time
+Tags,93.97830101998198,6.021698980018005,445,multi-label,No — user could provide but high-cardinality,Current snapshot; tags may change after launch
+Release date,94.41877732094629,5.58122267905371,2421,categorical date,Yes,Historical reconstruction not guaranteed
+Windows,94.41877732094629,5.58122267905371,2,numeric boolean,Yes,Current snapshot; price/platforms may change
+Mac,94.41877732094629,5.58122267905371,2,numeric boolean,Yes,Current snapshot; price/platforms may change
+Linux,94.41877732094629,5.58122267905371,2,numeric boolean,Yes,Current snapshot; price/platforms may change
+free_to_play,94.41877732094629,5.58122267905371,2,numeric boolean,Yes,Current snapshot; price/platforms may change
+Required age,94.41877732094629,5.58122267905371,9,numeric,Yes,Low to moderate if snapshot is treated as launch-time

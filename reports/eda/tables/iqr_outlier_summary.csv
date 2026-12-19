@@ -1,0 +1,6 @@
+field,count,q1,q3,iqr,lower_fence,upper_fence,lower_flag_count,upper_flag_count,total_flag_count,flag_percent,zero_iqr,decision
+target_avg_ccu,5482,1.13,105.6425,104.5125,-155.63875000000002,262.41125,0,915,915,16.69098869025903,False,Flag for inspection only; keep valid observations.
+Price,5482,0.99,6.99,6.0,-8.01,15.99,0,330,330,6.019700839109814,False,Flag for inspection only; keep valid observations.
+Required age,5482,0.0,0.0,0.0,0.0,0.0,0,309,309,5.636628967530099,True,Flag for inspection only; keep valid observations.
+Developer count,5464,1.0,1.0,0.0,1.0,1.0,0,723,723,13.232064421669106,True,Flag for inspection only; keep valid observations.
+Publisher count,5440,1.0,1.0,0.0,1.0,1.0,0,544,544,10.0,True,Flag for inspection only; keep valid observations.

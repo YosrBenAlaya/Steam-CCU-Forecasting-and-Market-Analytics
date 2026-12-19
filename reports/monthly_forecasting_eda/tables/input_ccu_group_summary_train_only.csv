@@ -1,0 +1,4 @@
+input_ccu_group,boundary,lower_tertile_cut,upper_tertile_cut,row_count,target_count,input_ccu_minimum,input_ccu_maximum,target_mean,target_median,target_25th_percentile,target_75th_percentile,analysis_split
+Low,input_avg_players <= 3.93,3.93,31.86,166053,166053,0.0,3.93,3.7626724599977117,1.29,0.41,2.42,Training only
+Medium,3.93 < input_avg_players <= 31.86,3.93,31.86,165728,165728,3.94,31.86,15.42273182564202,10.31,6.16,17.59,Training only
+High,input_avg_players > 31.86,3.93,31.86,165883,165883,31.87,1584886.77,1635.6103486794912,132.36,58.49,433.935,Training only

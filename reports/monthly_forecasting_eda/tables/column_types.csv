@@ -1,0 +1,36 @@
+column,dtype
+AppID,int64
+Name,str
+input_month,str
+target_month,str
+input_avg_players,float64
+lag_1_avg_players,float64
+change_1m,float64
+pct_change_1m,float64
+mean_avg_players_2m,float64
+mean_avg_players_3m,float64
+trend_avg_players_3m,float64
+historical_max_peak_players,int64
+game_age_months,float64
+months_since_first_observed_ccu,int64
+release_year,float64
+input_month_sin,float64
+input_month_cos,float64
+input_before_release_month,object
+metadata_match,bool
+Release date,str
+first_observed_month,str
+Genres,str
+Categories,str
+Price,float64
+Windows,object
+Mac,object
+Linux,object
+Required age,float64
+Supported languages,str
+Full audio languages,str
+Developers,str
+Developer count,float64
+Publishers,str
+Publisher count,float64
+target_avg_players,float64

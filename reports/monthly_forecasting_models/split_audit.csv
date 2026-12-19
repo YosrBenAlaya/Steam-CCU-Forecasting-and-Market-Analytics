@@ -1,0 +1,4 @@
+split,target_month_start,target_month_end,expected_rows,actual_rows,row_count_matches_reference,minimum_target_month,maximum_target_month
+training,,2023-09,497664,497664,True,2012-08,2023-09
+validation,2023-10,2024-09,47743,47743,True,2023-10,2024-09
+test,2024-10,2025-09,45124,45124,True,2024-10,2025-09

@@ -1,0 +1,76 @@
+dataset,check,column,value,details
+Dataset 1,row_count,,125855,
+Dataset 1,column_count,,40,
+Dataset 1,row_grain,,one row per game,
+Dataset 1,column_types,,AppID: int64; Name: str; Release date: str; Estimated owners: str; Peak CCU: int64; Required age: int64; Price: float64; Discount: int64; DLC count: int64; About the game: str; Supported languages: str; Full audio languages: str; Reviews: str; Header image: str; Website: str; Support url: str; Support email: str; Windows: bool; Mac: bool; Linux: bool; Metacritic score: int64; Metacritic url: str; User score: int64; Positive: int64; Negative: int64; Score rank: float64; Achievements: int64; Recommendations: int64; Notes: str; Average playtime forever: int64; Average playtime two weeks: int64; Median playtime forever: int64; Median playtime two weeks: int64; Developers: str; Publishers: str; Categories: str; Genres: str; Tags: str; Screenshots: str; Movies: float64,
+Dataset 1,missing_cells_total,,849844,"Missing values are reported, not filled."
+Dataset 1,missing_values,Name,1,0.0008% of rows; not imputed.
+Dataset 1,zero_values,Peak CCU,106175,Diagnostic count only; no rows are removed.
+Dataset 1,zero_values,Required age,124567,Diagnostic count only; no rows are removed.
+Dataset 1,zero_values,Price,26661,Diagnostic count only; no rows are removed.
+Dataset 1,zero_values,Discount,85045,Diagnostic count only; no rows are removed.
+Dataset 1,zero_values,DLC count,107823,Diagnostic count only; no rows are removed.
+Dataset 1,missing_values,About the game,8462,6.7236% of rows; not imputed.
+Dataset 1,missing_values,Reviews,113674,90.3214% of rows; not imputed.
+Dataset 1,missing_values,Header image,81,0.0644% of rows; not imputed.
+Dataset 1,missing_values,Website,75335,59.8586% of rows; not imputed.
+Dataset 1,missing_values,Support url,70560,56.0645% of rows; not imputed.
+Dataset 1,missing_values,Support email,22630,17.9810% of rows; not imputed.
+Dataset 1,zero_values,Metacritic score,121597,Diagnostic count only; no rows are removed.
+Dataset 1,missing_values,Metacritic url,121597,96.6167% of rows; not imputed.
+Dataset 1,zero_values,User score,125815,Diagnostic count only; no rows are removed.
+Dataset 1,zero_values,Positive,45509,Diagnostic count only; no rows are removed.
+Dataset 1,zero_values,Negative,58432,Diagnostic count only; no rows are removed.
+Dataset 1,missing_values,Score rank,125815,99.9682% of rows; not imputed.
+Dataset 1,zero_values,Achievements,61132,Diagnostic count only; no rows are removed.
+Dataset 1,zero_values,Recommendations,104841,Diagnostic count only; no rows are removed.
+Dataset 1,missing_values,Notes,102545,81.4787% of rows; not imputed.
+Dataset 1,zero_values,Average playtime forever,99682,Diagnostic count only; no rows are removed.
+Dataset 1,zero_values,Average playtime two weeks,121907,Diagnostic count only; no rows are removed.
+Dataset 1,zero_values,Median playtime forever,99682,Diagnostic count only; no rows are removed.
+Dataset 1,zero_values,Median playtime two weeks,121907,Diagnostic count only; no rows are removed.
+Dataset 1,missing_values,Developers,8449,6.7133% of rows; not imputed.
+Dataset 1,missing_values,Publishers,8922,7.0891% of rows; not imputed.
+Dataset 1,missing_values,Categories,8966,7.1241% of rows; not imputed.
+Dataset 1,missing_values,Genres,8423,6.6926% of rows; not imputed.
+Dataset 1,missing_values,Tags,42502,33.7706% of rows; not imputed.
+Dataset 1,missing_values,Screenshots,6027,4.7888% of rows; not imputed.
+Dataset 1,missing_values,Movies,125855,100.0000% of rows; not imputed.
+Dataset 2,row_count,,612265,
+Dataset 2,column_count,,7,
+Dataset 2,row_grain,,one row per game per calendar month,
+Dataset 2,column_types,,month: string; avg_players: float64; gain: str; gain_percent: float64; peak_players: int64; name: str; steam_appid: int64,
+Dataset 2,missing_cells_total,,0,"Missing values are reported, not filled."
+Dataset 2,zero_values,avg_players,1235,Diagnostic count only; no rows are removed.
+Dataset 2,zero_values,gain_percent,7944,Diagnostic count only; no rows are removed.
+Dataset 2,zero_values,peak_players,1140,Diagnostic count only; no rows are removed.
+Dataset 1,invalid_appid_rows,,0,
+Dataset 1,unique_numeric_appids,,125855,
+Dataset 1,duplicate_appid_groups,,0,
+Dataset 1,unparseable_release_dates,,0,
+Dataset 2,unique_numeric_appids,,6729,
+Dataset 2,invalid_appid_rows,,0,
+Dataset 2,unparseable_month_labels,,0,
+Dataset 2,duplicate_appid_month_groups,,0,
+Dataset 2,missing_avg_players,avg_players,0,An absent monthly row is not a zero.
+Dataset 2,nonnumeric_avg_players,avg_players,0,
+Dataset 2,non_finite_avg_players,avg_players,0,
+Dataset 2,negative_avg_players,avg_players,0,
+Dataset 2,zero_avg_players,avg_players,1235,Genuine zero observations are retained.
+Integration,metadata_games_with_monthly_history,,6372,AppID match between Dataset 1 and Dataset 2.
+Integration,monthly_appids_without_metadata,,357,
+Integration,eligible_target_rows,,5482,
+Integration,unique_eligible_appids,,5482,
+Integration,duplicate_eligible_appid_rows,,0,
+Integration,zero_targets,target_avg_ccu,13,
+Integration,positive_targets,target_avg_ccu,5469,
+Integration,invalid_eligible_targets,target_avg_ccu,0,
+Integration,population_status_count,,120373,missing_target_month
+Integration,population_status_count,,5482,eligible
+Validation,issue_count,,0,
+Dataset 3,prediction_input,,not used,Patch notes remain separate for secondary analysis. No patch files were loaded by this workflow.
+Integration,monthly_coverage_start,,2012-07,
+Integration,monthly_coverage_end,,2025-09,
+Integration,target_month_before_dataset,,734,
+Integration,target_month_after_dataset,,4,
+Integration,target_month_missing_inside_dataset,,152,

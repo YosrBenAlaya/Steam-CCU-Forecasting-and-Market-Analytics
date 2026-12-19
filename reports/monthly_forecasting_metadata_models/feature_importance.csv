@@ -1,0 +1,106 @@
+feature,importance,model_name
+numeric__input_avg_players,0.31191249501512247,Extra Trees
+numeric__mean_avg_players_2m,0.2628743789545061,Extra Trees
+numeric__mean_avg_players_3m,0.20534312720301107,Extra Trees
+numeric__lag_1_avg_players,0.15906186219605298,Extra Trees
+numeric__historical_max_peak_players,0.04005252700485914,Extra Trees
+numeric__months_since_first_observed_ccu,0.005175818480116385,Extra Trees
+numeric__change_1m,0.002912852194413257,Extra Trees
+multilabel__Categories=Steam Timeline,0.0016694279660373881,Extra Trees
+multilabel__Categories=PvP,0.0016417551543048776,Extra Trees
+multilabel__Categories=Steam Achievements,0.0011983718702243636,Extra Trees
+numeric__game_age_months,0.0010883207601846974,Extra Trees
+numeric__trend_avg_players_3m,0.000898172791294379,Extra Trees
+numeric__pct_change_1m,0.0006621883109794755,Extra Trees
+numeric__input_month_cos,0.0005708576893217632,Extra Trees
+multilabel__Genres=Adventure,0.0004605193044971327,Extra Trees
+multilabel__Categories=Cross-Platform Multiplayer,0.00035219075932842864,Extra Trees
+multilabel__Categories=Online PvP,0.00035037213925367136,Extra Trees
+multilabel__Categories=Adjustable Text Size,0.00033738046796472245,Extra Trees
+multilabel__Categories=Family Sharing,0.0002795206842450139,Extra Trees
+platform__Linux,0.0002653939875442165,Extra Trees
+multilabel__Categories=Valve Anti-Cheat enabled,0.000263452998353781,Extra Trees
+multilabel__Categories=Color Alternatives,0.0002608793359936823,Extra Trees
+multilabel__Categories=Surround Sound,0.00025544635808682814,Extra Trees
+multilabel__Categories=Remote Play on TV,0.00024047217324583365,Extra Trees
+multilabel__Categories=Remote Play on Tablet,0.0002122350234733194,Extra Trees
+multilabel__Genres=Massively Multiplayer,0.00019672540155195905,Extra Trees
+multilabel__Categories=In-App Purchases,0.00017364914412299178,Extra Trees
+numeric__input_month_sin,0.00015535030870922995,Extra Trees
+multilabel__Categories=Playable without Timed Input,0.00012224625817334106,Extra Trees
+multilabel__Categories=Co-op,0.00011670416933116878,Extra Trees
+multilabel__Categories=Stereo Sound,9.966142811293058e-05,Extra Trees
+multilabel__Genres=Free To Play,7.72074901071494e-05,Extra Trees
+multilabel__Categories=Steam Trading Cards,6.852467454054294e-05,Extra Trees
+multilabel__Categories=Steam Cloud,6.706052590918512e-05,Extra Trees
+numeric__Required age,6.147385222957081e-05,Extra Trees
+multilabel__Categories=Single-player,4.8450895451894924e-05,Extra Trees
+multilabel__Genres=Indie,4.664584389460305e-05,Extra Trees
+multilabel__Categories=Remote Play on Phone,4.4668293714360464e-05,Extra Trees
+multilabel__Genres=RPG,4.2832971441623e-05,Extra Trees
+multilabel__Categories=MMO,3.033274258555677e-05,Extra Trees
+multilabel__Categories=Steam Workshop,2.985032945561277e-05,Extra Trees
+multilabel__Categories=Online Co-op,2.9351901232160068e-05,Extra Trees
+multilabel__Categories=Camera Comfort,2.8845598579464128e-05,Extra Trees
+multilabel__Categories=Stats,2.7497719673152355e-05,Extra Trees
+multilabel__Categories=Full controller support,2.3373388279049447e-05,Extra Trees
+multilabel__Categories=Custom Volume Controls,2.1371875813405644e-05,Extra Trees
+platform__Mac,1.851308417755216e-05,Extra Trees
+numeric__Price,1.3438660427544494e-05,Extra Trees
+multilabel__Categories=Adjustable Difficulty,1.0921897362658396e-05,Extra Trees
+multilabel__Categories=Save Anytime,1.0465027951755252e-05,Extra Trees
+multilabel__Categories=Chat Speech-to-text,9.999713775949838e-06,Extra Trees
+multilabel__Categories=Multi-player,9.16810576725721e-06,Extra Trees
+multilabel__Categories=Partial Controller Support,8.968737077000445e-06,Extra Trees
+multilabel__Categories=Includes level editor,8.466238398826111e-06,Extra Trees
+multilabel__Genres=Action,7.770011660580725e-06,Extra Trees
+multilabel__Genres=Strategy,5.487950995829257e-06,Extra Trees
+multilabel__Genres=Simulation,5.182266039526628e-06,Extra Trees
+multilabel__Categories=HDR available,4.602285303839024e-06,Extra Trees
+multilabel__Categories=Tracked Controller Support,4.096800480913249e-06,Extra Trees
+multilabel__Categories=Commentary available,3.600193857024747e-06,Extra Trees
+multilabel__Categories=Remote Play Together,3.5365417476549033e-06,Extra Trees
+multilabel__Categories=LAN Co-op,3.2421849135599517e-06,Extra Trees
+multilabel__Categories=Captions available,2.9344720251544366e-06,Extra Trees
+multilabel__Categories=Keyboard Only Option,2.5405389729102127e-06,Extra Trees
+multilabel__Categories=Shared/Split Screen,2.5072682917192597e-06,Extra Trees
+multilabel__Categories=Shared/Split Screen Co-op,2.2045841286395383e-06,Extra Trees
+multilabel__Genres=Sports,1.4708982773242018e-06,Extra Trees
+multilabel__Categories=Steam Leaderboards,1.4406640343510302e-06,Extra Trees
+multilabel__Categories=LAN PvP,1.333076002857148e-06,Extra Trees
+multilabel__Genres=Utilities,1.263531803297039e-06,Extra Trees
+multilabel__Categories=VR Supported,1.183064813678586e-06,Extra Trees
+multilabel__Genres=Casual,7.142758776749152e-07,Extra Trees
+multilabel__Categories=Shared/Split Screen PvP,5.049464322836512e-07,Extra Trees
+multilabel__Genres=Animation & Modeling,4.653737978136917e-07,Extra Trees
+multilabel__Categories=Includes Source SDK,4.467988785298511e-07,Extra Trees
+multilabel__Genres=Photo Editing,4.1643638287497137e-07,Extra Trees
+multilabel__Categories=Subtitle Options,3.980869543078244e-07,Extra Trees
+multilabel__Genres=Early Access,3.4039036209917515e-07,Extra Trees
+multilabel__Categories=Mouse Only Option,1.659210186345014e-07,Extra Trees
+multilabel__Genres__missing,1.2908785529631605e-07,Extra Trees
+multilabel__Categories=VR Support,9.375780648206647e-08,Extra Trees
+multilabel__Genres=Racing,5.7915829664365815e-08,Extra Trees
+multilabel__Categories=Steam Turn Notifications,4.196250727756012e-08,Extra Trees
+multilabel__Categories__missing,3.481495271645001e-08,Extra Trees
+multilabel__Categories=Touch Only Option,6.880900007735849e-09,Extra Trees
+multilabel__Genres=Design & Illustration,1.5731937354547273e-09,Extra Trees
+multilabel__Categories=VR Only,1.844698409526265e-10,Extra Trees
+multilabel__Genres=Violent,1.0721021539897331e-10,Extra Trees
+multilabel__Genres=Web Publishing,4.275075107555081e-11,Extra Trees
+multilabel__Genres=Video Production,7.1951572184918094e-12,Extra Trees
+multilabel__Genres=Nudity,1.2078352562723922e-12,Extra Trees
+multilabel__Categories=SteamVR Collectibles,8.054410866768994e-13,Extra Trees
+multilabel__Genres=Software Training,0.0,Extra Trees
+multilabel__Genres=Gore,0.0,Extra Trees
+multilabel__Genres=Game Development,0.0,Extra Trees
+multilabel__Genres=Accounting,0.0,Extra Trees
+multilabel__Genres=Audio Production,0.0,Extra Trees
+platform__Windows,0.0,Extra Trees
+multilabel__Genres=Sexual Content,0.0,Extra Trees
+multilabel__Genres=Education,0.0,Extra Trees
+multilabel__Genres=Movie,0.0,Extra Trees
+multilabel__Categories=Narrated Game Menus,0.0,Extra Trees
+multilabel__Categories=Mods (require HL2),0.0,Extra Trees
+multilabel__Categories=Mods,0.0,Extra Trees
+multilabel__Categories=Chat Text-to-speech,0.0,Extra Trees

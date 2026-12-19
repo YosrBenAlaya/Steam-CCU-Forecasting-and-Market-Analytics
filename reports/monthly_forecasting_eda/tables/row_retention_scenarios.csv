@@ -1,0 +1,4 @@
+scenario,rows_available,percent_of_dataset,rows_not_available
+All dataset rows retained,590531,100.0,0
+Complete across historical feature candidates,533455,90.33480037457814,57076
+Complete across present historical and metadata candidates,519104,87.90461466036498,71427

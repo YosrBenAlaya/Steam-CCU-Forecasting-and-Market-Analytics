@@ -1,0 +1,36 @@
+feature,missing_count,missing_percent,dtype
+AppID,0,0.0,int64
+Name,0,0.0,str
+input_month,0,0.0,str
+target_month,0,0.0,str
+input_avg_players,0,0.0,float64
+lag_1_avg_players,14042,2.37785992606654,float64
+change_1m,14042,2.37785992606654,float64
+pct_change_1m,14688,2.4872529977257756,float64
+mean_avg_players_2m,14042,2.37785992606654,float64
+mean_avg_players_3m,25212,4.269377898874064,float64
+trend_avg_players_3m,25212,4.269377898874064,float64
+historical_max_peak_players,0,0.0,int64
+game_age_months,32856,5.563806133801612,float64
+months_since_first_observed_ccu,0,0.0,int64
+release_year,32856,5.563806133801612,float64
+input_month_sin,0,0.0,float64
+input_month_cos,0,0.0,float64
+input_before_release_month,32856,5.563806133801612,object
+metadata_match,0,0.0,bool
+Release date,32856,5.563806133801612,str
+first_observed_month,0,0.0,str
+Genres,34121,5.778020120874264,str
+Categories,37725,6.3883183101310514,str
+Price,32856,5.563806133801612,float64
+Windows,32856,5.563806133801612,object
+Mac,32856,5.563806133801612,object
+Linux,32856,5.563806133801612,object
+Required age,32856,5.563806133801612,float64
+Supported languages,32856,5.563806133801612,str
+Full audio languages,32856,5.563806133801612,str
+Developers,35177,5.956842231821869,str
+Developer count,35177,5.956842231821869,float64
+Publishers,39926,6.7610337137254435,str
+Publisher count,39926,6.7610337137254435,float64
+target_avg_players,0,0.0,float64

@@ -1,0 +1,6 @@
+measure,description,missing_rows,negative_rows,minimum,median,maximum
+game_age_months,Listed-release-based game age,32856,24200.0,-134.0,51.0,338.0
+months_since_first_observed_ccu,"Dataset coverage age, not actual game age",0,0.0,0,51.0,157
+first_observed_month,"First valid Dataset 2 month; coverage start, not verified launch",0,,2012-07,,2025-05
+listed_release_month,Calendar month parsed from the original Dataset 1 Release date,32856,,1997-06,,2025-12
+input_month,Forecast input month,0,,2012-07,,2025-08

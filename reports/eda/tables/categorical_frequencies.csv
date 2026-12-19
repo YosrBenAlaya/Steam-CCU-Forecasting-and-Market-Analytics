@@ -1,0 +1,42 @@
+field,value,count,percent_of_eligible_games,availability_classification
+Windows,True,5481,99.98175848230572,B — potentially useful; verify historical availability
+Windows,False,1,0.018241517694272163,B — potentially useful; verify historical availability
+Mac,False,3403,62.075884713608176,B — potentially useful; verify historical availability
+Mac,True,2079,37.924115286391824,B — potentially useful; verify historical availability
+Linux,False,3968,72.38234221087194,B — potentially useful; verify historical availability
+Linux,True,1514,27.617657789128057,B — potentially useful; verify historical availability
+Required age,0,5173,94.3633710324699,B — potentially useful; verify historical availability
+Required age,17,212,3.8672017511856986,B — potentially useful; verify historical availability
+Required age,13,47,0.8573513316307917,B — potentially useful; verify historical availability
+Required age,18,26,0.47427946005107624,B — potentially useful; verify historical availability
+Required age,16,12,0.21889821233126597,B — potentially useful; verify historical availability
+Required age,10,7,0.12769062385990515,B — potentially useful; verify historical availability
+Required age,12,3,0.05472455308281649,B — potentially useful; verify historical availability
+Required age,6,1,0.018241517694272163,B — potentially useful; verify historical availability
+Required age,1,1,0.018241517694272163,B — potentially useful; verify historical availability
+Release year,2017,1257,22.92958774170011,B — potentially useful; verify historical availability
+Release year,2016,1080,19.700839109813938,B — potentially useful; verify historical availability
+Release year,2015,788,14.374315943086465,B — potentially useful; verify historical availability
+Release year,2018,718,13.097409704487413,B — potentially useful; verify historical availability
+Release year,2014,576,10.507114191900767,B — potentially useful; verify historical availability
+Release year,2019,278,5.071141919007662,B — potentially useful; verify historical availability
+Release year,2013,259,4.72455308281649,B — potentially useful; verify historical availability
+Release year,2020,138,2.5173294418095584,B — potentially useful; verify historical availability
+Release year,2012,114,2.0795330171470265,B — potentially useful; verify historical availability
+Release year,2021,97,1.7694272163443998,B — potentially useful; verify historical availability
+Release year,2022,68,1.2404232032105071,B — potentially useful; verify historical availability
+Release year,2023,53,0.9668004377964247,B — potentially useful; verify historical availability
+Release year,2024,36,0.6566946369937979,B — potentially useful; verify historical availability
+Release year,2025,20,0.36483035388544327,B — potentially useful; verify historical availability
+Release month,10,559,10.197008391098139,B — potentially useful; verify historical availability
+Release month,4,489,8.920102152499087,B — potentially useful; verify historical availability
+Release month,8,480,8.755928493250638,B — potentially useful; verify historical availability
+Release month,9,477,8.701203940167822,B — potentially useful; verify historical availability
+Release month,3,476,8.68296242247355,B — potentially useful; verify historical availability
+Release month,5,469,8.555271798613644,B — potentially useful; verify historical availability
+Release month,11,462,8.42758117475374,B — potentially useful; verify historical availability
+Release month,2,460,8.391098139365194,B — potentially useful; verify historical availability
+Release month,12,449,8.1904414447282,B — potentially useful; verify historical availability
+Release month,7,415,7.570229843122948,B — potentially useful; verify historical availability
+Release month,6,374,6.822327617657789,B — potentially useful; verify historical availability
+Release month,1,372,6.785844582269244,B — potentially useful; verify historical availability

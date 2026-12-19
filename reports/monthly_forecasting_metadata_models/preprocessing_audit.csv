@@ -1,0 +1,4 @@
+feature_group,features,method,fit_rows,details
+historical and metadata numeric,"input_avg_players, lag_1_avg_players, change_1m, pct_change_1m, mean_avg_players_2m, mean_avg_players_3m, trend_avg_players_3m, historical_max_peak_players, months_since_first_observed_ccu, input_month_sin, input_month_cos, Price, Required age, game_age_months",Median imputation,545407,Fitted on training plus validation for final model; CV refits per fold.
+platform support,"Windows, Mac, Linux","Boolean to 0/1, then median imputation",545407,Missing values remain missing until the pipeline imputer.
+Genres and Categories,"Genres, Categories",Trimmed multi-label binary indicators,545407,"Training vocabulary sizes: Genres=28, Categories=58; unknown labels ignored; missing values have separate indicators."

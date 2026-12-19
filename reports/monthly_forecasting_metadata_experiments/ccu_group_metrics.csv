@@ -1,0 +1,82 @@
+candidate_id,model_name,split,ccu_group,boundary,row_count,mae,rmse,r2,median_absolute_error,configuration,variant,evaluation_cohort
+baseline,Extra Trees,Validation,Low,target <= 3.93,6979,0.5683724311913807,1.1807770575219776,-1.7756416654230796,0.38162001472138307,baseline,baseline,configuration_eligible_validation
+baseline,Extra Trees,Validation,Medium,3.93 < target <= 31.86,20568,1.9926746503112056,5.3582364295101845,0.47844951720490747,1.106032229925602,baseline,baseline,configuration_eligible_validation
+baseline,Extra Trees,Validation,High,target > 31.86,17751,265.14649261267414,2398.250069078167,0.9900730764557443,14.367995144712637,baseline,baseline,configuration_eligible_validation
+baseline,Extra Trees,Validation,Low,target <= 3.93,6488,0.5856044140964973,1.1824200938668492,-1.8485974880884584,0.3918902160722728,genres,baseline,configuration_eligible_validation
+baseline,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19521,2.0005144067808334,5.341382507482429,0.48207281421438786,1.1061726720267995,genres,baseline,configuration_eligible_validation
+baseline,Extra Trees,Validation,High,target > 31.86,17123,264.7721286019375,2349.1823125364704,0.990803997601055,14.79195941012432,genres,baseline,configuration_eligible_validation
+metadata,Extra Trees,Validation,Low,target <= 3.93,6488,0.6071852694030121,1.2737852051266065,-2.3058251905280165,0.3933927056609714,genres,metadata,configuration_eligible_validation
+metadata,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19521,2.006542739639865,5.208217387759959,0.5075756116083661,1.1130524005335793,genres,metadata,configuration_eligible_validation
+metadata,Extra Trees,Validation,High,target > 31.86,17123,309.3873657404465,3455.6556094347993,0.9801012159144042,14.898922547054951,genres,metadata,configuration_eligible_validation
+baseline,Extra Trees,Validation,Low,target <= 3.93,6518,0.5863895504874985,1.1921095785556108,-1.8892616475077544,0.3891785958101399,price_f2p,baseline,configuration_eligible_validation
+baseline,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19551,2.002351494106776,5.406506497901175,0.47012834658310365,1.1052185335037628,price_f2p,baseline,configuration_eligible_validation
+baseline,Extra Trees,Validation,High,target > 31.86,17150,271.79148969754556,2525.582103526294,0.9893544517442848,14.791084580429597,price_f2p,baseline,configuration_eligible_validation
+metadata,Extra Trees,Validation,Low,target <= 3.93,6518,0.5869046305261146,1.2205876834509455,-2.028952650099323,0.38791316275356336,price_f2p,metadata,configuration_eligible_validation
+metadata,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19551,2.001323303274529,5.442742107205774,0.4630019094641985,1.1054870439919613,price_f2p,metadata,configuration_eligible_validation
+metadata,Extra Trees,Validation,High,target > 31.86,17150,269.82977060947053,2427.131467981237,0.9901682313212868,14.77266405075163,price_f2p,metadata,configuration_eligible_validation
+baseline,Extra Trees,Validation,Low,target <= 3.93,6421,0.5918213729437138,1.212081832860164,-2.0135457960097516,0.39329997605587375,categories,baseline,configuration_eligible_validation
+baseline,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19367,2.0099747923893916,5.289944593747432,0.4922057347159313,1.11589634435067,categories,baseline,configuration_eligible_validation
+baseline,Extra Trees,Validation,High,target > 31.86,17069,268.7956240774055,2529.9951352543053,0.9893671178417048,14.802229256046182,categories,baseline,configuration_eligible_validation
+metadata,Extra Trees,Validation,Low,target <= 3.93,6421,0.6021061879148515,1.2632773570680558,-2.273492390851214,0.3880297836145177,categories,metadata,configuration_eligible_validation
+metadata,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19367,2.060423641412585,5.34692868239773,0.48120673635051336,1.1529496014695848,categories,metadata,configuration_eligible_validation
+metadata,Extra Trees,Validation,High,target > 31.86,17069,311.2145299785561,3239.8729351656007,0.9825631679559699,15.18377673857529,categories,metadata,configuration_eligible_validation
+baseline,Extra Trees,Validation,Low,target <= 3.93,6391,0.5874475592190976,1.187992089941551,-1.9014942602407117,0.391346232081355,genres_price_f2p_categories,baseline,configuration_eligible_validation
+baseline,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19337,2.0108624574945164,5.3666690922733,0.47660851246448666,1.1157505100864178,genres_price_f2p_categories,baseline,configuration_eligible_validation
+baseline,Extra Trees,Validation,High,target > 31.86,17042,273.06477536113306,2512.001243476896,0.9895342907003264,14.831043668195058,genres_price_f2p_categories,baseline,configuration_eligible_validation
+metadata,Extra Trees,Validation,Low,target <= 3.93,6391,0.6085988970192635,1.2973388385092357,-2.4602020364633193,0.39370355287649694,genres_price_f2p_categories,metadata,configuration_eligible_validation
+metadata,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19337,2.0730154133337146,5.647838490761415,0.42032902187027266,1.1618702160350054,genres_price_f2p_categories,metadata,configuration_eligible_validation
+metadata,Extra Trees,Validation,High,target > 31.86,17042,313.8733010051944,3431.599951098162,0.9804690992423205,15.194313393553458,genres_price_f2p_categories,metadata,configuration_eligible_validation
+baseline,Extra Trees,Validation,Low,target <= 3.93,6391,0.5874475592190976,1.187992089941551,-1.9014942602407117,0.391346232081355,all_useful_metadata,baseline,configuration_eligible_validation
+baseline,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19337,2.0108624574945164,5.3666690922733,0.47660851246448666,1.1157505100864071,all_useful_metadata,baseline,configuration_eligible_validation
+baseline,Extra Trees,Validation,High,target > 31.86,17042,273.0647753611331,2512.001243476901,0.9895342907003263,14.831043668195036,all_useful_metadata,baseline,configuration_eligible_validation
+metadata,Extra Trees,Validation,Low,target <= 3.93,6391,0.6063185840327694,1.24920509841192,-2.2082050193036658,0.39816752180212944,all_useful_metadata,metadata,configuration_eligible_validation
+metadata,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19337,2.0624039971774826,5.497201641741945,0.4508381557795176,1.1431064861615141,all_useful_metadata,metadata,configuration_eligible_validation
+metadata,Extra Trees,Validation,High,target > 31.86,17042,306.7271988989514,3194.704611450334,0.9830725950203862,15.33825688012724,all_useful_metadata,metadata,configuration_eligible_validation
+baseline,Extra Trees,Validation,Low,target <= 3.93,6518,0.5863895504874985,1.1921095785556108,-1.8892616475077544,0.38917859581014036,release_date_game_age,baseline,configuration_eligible_validation
+baseline,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19551,2.002351494106776,5.406506497901175,0.47012834658310365,1.1052185335037628,release_date_game_age,baseline,configuration_eligible_validation
+baseline,Extra Trees,Validation,High,target > 31.86,17150,271.7914896975452,2525.5821035262893,0.9893544517442848,14.791084580429597,release_date_game_age,baseline,configuration_eligible_validation
+metadata,Extra Trees,Validation,Low,target <= 3.93,6518,0.5973109063486742,1.2270553485277016,-2.0611373985988983,0.3926859361509729,release_date_game_age,metadata,configuration_eligible_validation
+metadata,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19551,1.9888401599930803,5.148962489396655,0.5194078375454041,1.1204040017366328,release_date_game_age,metadata,configuration_eligible_validation
+metadata,Extra Trees,Validation,High,target > 31.86,17150,284.7188565258451,2714.516830239676,0.9877021235008094,14.64991352154658,release_date_game_age,metadata,configuration_eligible_validation
+price_f2p,Extra Trees,Test,Low,target <= 3.93,4715,0.5911931843821564,1.2349920828018366,-2.3991107920852537,0.403233851160663,price_f2p,baseline,untouched_test
+price_f2p,Extra Trees,Test,Medium,3.93 < target <= 31.86,19015,2.1694488099252625,5.250554343112443,0.5187633339186191,1.156056453324961,price_f2p,baseline,untouched_test
+price_f2p,Extra Trees,Test,High,target > 31.86,16903,256.9978098293355,1926.635736974894,0.9951019280662056,14.858721231261484,price_f2p,baseline,untouched_test
+price_f2p,Extra Trees,Test,Low,target <= 3.93,4715,0.5953101052205345,1.2524785551981086,-2.49604948134467,0.4089248255701654,price_f2p,metadata,untouched_test
+price_f2p,Extra Trees,Test,Medium,3.93 < target <= 31.86,19015,2.153266435897562,5.101250820195038,0.5457428737824437,1.1400000790750537,price_f2p,metadata,untouched_test
+price_f2p,Extra Trees,Test,High,target > 31.86,16903,289.9578297707913,2629.8973559478873,0.990873515250582,14.891580118409038,price_f2p,metadata,untouched_test
+genres,Extra Trees,Validation,Low,target <= 3.93,6391,0.5892681095661411,1.1901052842930648,-1.9118257676712926,0.39520038207159436,genres,baseline,shared_validation_selection
+genres,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19337,2.0091427571424076,5.364658060812618,0.477000695965762,1.1088282796261444,genres,baseline,shared_validation_selection
+genres,Extra Trees,Validation,High,target > 31.86,17042,265.5696152083256,2354.7238913332376,0.9908037885655672,14.780782479523424,genres,baseline,shared_validation_selection
+genres,Extra Trees,Validation,Low,target <= 3.93,6391,0.6108790764184937,1.2820142598138058,-2.378938828972657,0.39711259725219494,genres,metadata,shared_validation_selection
+genres,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19337,2.0148580459354517,5.230634580279785,0.5028061121902163,1.1174546241456547,genres,metadata,shared_validation_selection
+genres,Extra Trees,Validation,High,target > 31.86,17042,310.35690234628754,3463.8297170131304,0.9801005059296041,14.893164035935655,genres,metadata,shared_validation_selection
+price_f2p,Extra Trees,Validation,Low,target <= 3.93,6391,0.5898149526254448,1.2011633017374137,-1.9661883711223647,0.3917197844010536,price_f2p,baseline,shared_validation_selection
+price_f2p,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19337,2.0117946729132044,5.433479134912884,0.46349592238376236,1.1112596492172706,price_f2p,baseline,shared_validation_selection
+price_f2p,Extra Trees,Validation,High,target > 31.86,17042,272.94267464927225,2533.5350132230756,0.9893540900460057,14.785734558932887,price_f2p,baseline,shared_validation_selection
+price_f2p,Extra Trees,Validation,Low,target <= 3.93,6391,0.5904413359459255,1.2300599924258986,-2.1106217513324164,0.38957427292158764,price_f2p,metadata,shared_validation_selection
+price_f2p,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19337,2.0100209561989963,5.469869502810402,0.4562854558582141,1.1100768221782893,price_f2p,metadata,shared_validation_selection
+price_f2p,Extra Trees,Validation,High,target > 31.86,17042,270.99214176426403,2434.770221326835,0.9901679307173757,14.77266405075163,price_f2p,metadata,shared_validation_selection
+categories,Extra Trees,Validation,Low,target <= 3.93,6391,0.5915834523757872,1.213425619749651,-2.0270593655178906,0.39329997605587375,categories,baseline,shared_validation_selection
+categories,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19337,2.010610417168444,5.293187145394643,0.4908432355070409,1.11589634435067,categories,baseline,shared_validation_selection
+categories,Extra Trees,Validation,High,target > 31.86,17042,269.12683071621655,2531.994956811364,0.9893670287413093,14.80124728880612,categories,baseline,shared_validation_selection
+categories,Extra Trees,Validation,Low,target <= 3.93,6391,0.6020401790189942,1.264917872215633,-2.28941959738887,0.3880297836145177,categories,metadata,shared_validation_selection
+categories,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19337,2.0611477404610494,5.350328551432348,0.47979092577151095,1.1529496014695848,categories,metadata,shared_validation_selection
+categories,Extra Trees,Validation,High,target > 31.86,17042,311.604266637807,3242.435386583264,0.9825630055929434,15.182514335286328,categories,metadata,shared_validation_selection
+genres_price_f2p_categories,Extra Trees,Validation,Low,target <= 3.93,6391,0.5874475592190976,1.187992089941551,-1.9014942602407117,0.391346232081355,genres_price_f2p_categories,baseline,shared_validation_selection
+genres_price_f2p_categories,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19337,2.0108624574945164,5.3666690922733,0.47660851246448666,1.1157505100864178,genres_price_f2p_categories,baseline,shared_validation_selection
+genres_price_f2p_categories,Extra Trees,Validation,High,target > 31.86,17042,273.06477536113306,2512.001243476896,0.9895342907003264,14.831043668195058,genres_price_f2p_categories,baseline,shared_validation_selection
+genres_price_f2p_categories,Extra Trees,Validation,Low,target <= 3.93,6391,0.6085988970192635,1.2973388385092357,-2.4602020364633193,0.39370355287649694,genres_price_f2p_categories,metadata,shared_validation_selection
+genres_price_f2p_categories,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19337,2.0730154133337146,5.647838490761415,0.42032902187027266,1.1618702160350054,genres_price_f2p_categories,metadata,shared_validation_selection
+genres_price_f2p_categories,Extra Trees,Validation,High,target > 31.86,17042,313.8733010051944,3431.599951098162,0.9804690992423205,15.194313393553458,genres_price_f2p_categories,metadata,shared_validation_selection
+all_useful_metadata,Extra Trees,Validation,Low,target <= 3.93,6391,0.5874475592190976,1.187992089941551,-1.9014942602407117,0.391346232081355,all_useful_metadata,baseline,shared_validation_selection
+all_useful_metadata,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19337,2.0108624574945164,5.3666690922733,0.47660851246448666,1.1157505100864071,all_useful_metadata,baseline,shared_validation_selection
+all_useful_metadata,Extra Trees,Validation,High,target > 31.86,17042,273.0647753611331,2512.001243476901,0.9895342907003263,14.831043668195036,all_useful_metadata,baseline,shared_validation_selection
+all_useful_metadata,Extra Trees,Validation,Low,target <= 3.93,6391,0.6063185840327694,1.24920509841192,-2.2082050193036658,0.39816752180212944,all_useful_metadata,metadata,shared_validation_selection
+all_useful_metadata,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19337,2.0624039971774826,5.497201641741945,0.4508381557795176,1.1431064861615141,all_useful_metadata,metadata,shared_validation_selection
+all_useful_metadata,Extra Trees,Validation,High,target > 31.86,17042,306.7271988989514,3194.704611450334,0.9830725950203862,15.33825688012724,all_useful_metadata,metadata,shared_validation_selection
+release_date_game_age,Extra Trees,Validation,Low,target <= 3.93,6391,0.5898149526254448,1.2011633017374137,-1.9661883711223647,0.3917197844010527,release_date_game_age,baseline,shared_validation_selection
+release_date_game_age,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19337,2.0117946729132044,5.433479134912884,0.46349592238376236,1.1112596492172848,release_date_game_age,baseline,shared_validation_selection
+release_date_game_age,Extra Trees,Validation,High,target > 31.86,17042,272.9426746492719,2533.535013223071,0.9893540900460058,14.785734558932887,release_date_game_age,baseline,shared_validation_selection
+release_date_game_age,Extra Trees,Validation,Low,target <= 3.93,6391,0.6010365274429095,1.2365370976686074,-2.1434670931860706,0.39476589073058177,release_date_game_age,metadata,shared_validation_selection
+release_date_game_age,Extra Trees,Validation,Medium,3.93 < target <= 31.86,19337,1.997620508901967,5.174079894442456,0.5134995114112912,1.1266699541199952,release_date_game_age,metadata,shared_validation_selection
+release_date_game_age,Extra Trees,Validation,High,target > 31.86,17042,285.98975324435565,2723.0717913147905,0.9877016414666508,14.656365588355065,release_date_game_age,metadata,shared_validation_selection

@@ -1,0 +1,15 @@
+check,value,details
+join_type,left,Eligible targets are the left table.
+eligible_target_rows_before_join,5482,
+eligible_target_columns_before_join,5,
+metadata_rows_before_join,125855,
+metadata_columns_before_join,40,
+metadata_duplicate_appid_rows,0,
+target_duplicate_appid_rows,0,
+joined_rows,5482,
+joined_columns,42,
+unique_joined_appids,5482,
+unmatched_eligible_records,0,
+metadata_rows_not_in_target_population,120373,
+metadata_missing_cells_after_join,27765,
+target_name_or_release_date_mismatches,0,Compares copied identity fields with Dataset 1.

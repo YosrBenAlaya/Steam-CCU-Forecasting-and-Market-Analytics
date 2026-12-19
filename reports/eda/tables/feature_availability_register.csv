@@ -1,0 +1,45 @@
+field,classification,reason,evidence_needed
+AppID,Join key / not a feature,Used only to join metadata to the eligible-target population.,No model use; retain only for joining and record tracking.
+Name,C — descriptive/display-only,Game name is retained for identification and descriptive reporting only.,No historical availability evidence is needed because it is not a feature.
+Release date,B — potentially useful; verify historical availability,Listed release dates may change; verify the value was known before the prediction date.,"Obtain a timestamped, pre-launch store/API snapshot or an independently archived launch-era record for this AppID."
+Estimated owners,A — forbidden,Estimated ownership is an outcome of post-launch sales.,Exclude from all prediction inputs and target-guidance correlations.
+Peak CCU,A — forbidden,Peak CCU is a post-launch player-activity outcome.,Exclude from all prediction inputs and target-guidance correlations.
+Required age,B — potentially useful; verify historical availability,Current rating may not match the rating available at launch; verify with an archived launch-era store record.,"Obtain a timestamped, pre-launch store/API snapshot or an independently archived launch-era record for this AppID."
+Price,B — potentially useful; verify historical availability,"This is a current price, not necessarily launch price; verify the launch price and currency from a timestamped source.","Obtain a timestamped, pre-launch store/API snapshot or an independently archived launch-era record for this AppID."
+Discount,A — forbidden,"This is the current sale discount, not a verified launch-time value.",Exclude from all prediction inputs and target-guidance correlations.
+DLC count,B — potentially useful; verify historical availability,This is current metadata; availability and values at prediction time are unverified.,"Obtain a timestamped, pre-launch store/API snapshot or an independently archived launch-era record for this AppID."
+About the game,B — potentially useful; verify historical availability,This is current metadata; availability and values at prediction time are unverified.,"Obtain a timestamped, pre-launch store/API snapshot or an independently archived launch-era record for this AppID."
+Supported languages,B — potentially useful; verify historical availability,This is current metadata; availability and values at prediction time are unverified.,"Obtain a timestamped, pre-launch store/API snapshot or an independently archived launch-era record for this AppID."
+Full audio languages,B — potentially useful; verify historical availability,This is current metadata; availability and values at prediction time are unverified.,"Obtain a timestamped, pre-launch store/API snapshot or an independently archived launch-era record for this AppID."
+Reviews,A — forbidden,Review text is written after launch.,Exclude from all prediction inputs and target-guidance correlations.
+Header image,B — potentially useful; verify historical availability,This is current metadata; availability and values at prediction time are unverified.,"Obtain a timestamped, pre-launch store/API snapshot or an independently archived launch-era record for this AppID."
+Website,B — potentially useful; verify historical availability,This is current metadata; availability and values at prediction time are unverified.,"Obtain a timestamped, pre-launch store/API snapshot or an independently archived launch-era record for this AppID."
+Support url,B — potentially useful; verify historical availability,This is current metadata; availability and values at prediction time are unverified.,"Obtain a timestamped, pre-launch store/API snapshot or an independently archived launch-era record for this AppID."
+Support email,B — potentially useful; verify historical availability,This is current metadata; availability and values at prediction time are unverified.,"Obtain a timestamped, pre-launch store/API snapshot or an independently archived launch-era record for this AppID."
+Windows,B — potentially useful; verify historical availability,Current support may have changed after launch.,"Obtain a timestamped, pre-launch store/API snapshot or an independently archived launch-era record for this AppID."
+Mac,B — potentially useful; verify historical availability,Mac support may have been added after launch.,"Obtain a timestamped, pre-launch store/API snapshot or an independently archived launch-era record for this AppID."
+Linux,B — potentially useful; verify historical availability,Linux support may have been added after launch.,"Obtain a timestamped, pre-launch store/API snapshot or an independently archived launch-era record for this AppID."
+Metacritic score,A — forbidden,Critic scores are published after release.,Exclude from all prediction inputs and target-guidance correlations.
+Metacritic url,A — forbidden,The URL reveals the existence of a post-launch critic score.,Exclude from all prediction inputs and target-guidance correlations.
+User score,A — forbidden,This score reflects post-launch user activity.,Exclude from all prediction inputs and target-guidance correlations.
+Positive,A — forbidden,Positive review counts accumulate after launch.,Exclude from all prediction inputs and target-guidance correlations.
+Negative,A — forbidden,Negative review counts accumulate after launch.,Exclude from all prediction inputs and target-guidance correlations.
+Score rank,A — forbidden,The rank is derived from post-launch reviews.,Exclude from all prediction inputs and target-guidance correlations.
+Achievements,B — potentially useful; verify historical availability,This is current metadata; availability and values at prediction time are unverified.,"Obtain a timestamped, pre-launch store/API snapshot or an independently archived launch-era record for this AppID."
+Recommendations,A — forbidden,Recommendations accumulate from post-launch activity.,Exclude from all prediction inputs and target-guidance correlations.
+Notes,B — potentially useful; verify historical availability,This is current metadata; availability and values at prediction time are unverified.,"Obtain a timestamped, pre-launch store/API snapshot or an independently archived launch-era record for this AppID."
+Average playtime forever,A — forbidden,Playtime is post-launch player behavior.,Exclude from all prediction inputs and target-guidance correlations.
+Average playtime two weeks,A — forbidden,Playtime is post-launch player behavior.,Exclude from all prediction inputs and target-guidance correlations.
+Median playtime forever,A — forbidden,Playtime is post-launch player behavior.,Exclude from all prediction inputs and target-guidance correlations.
+Median playtime two weeks,A — forbidden,Playtime is post-launch player behavior.,Exclude from all prediction inputs and target-guidance correlations.
+Developers,B — potentially useful; verify historical availability,Current names may differ from the launch listing; verify a dated pre-launch record.,"Obtain a timestamped, pre-launch store/API snapshot or an independently archived launch-era record for this AppID."
+Publishers,B — potentially useful; verify historical availability,Current names may differ from the launch listing; verify a dated pre-launch record.,"Obtain a timestamped, pre-launch store/API snapshot or an independently archived launch-era record for this AppID."
+Categories,B — potentially useful; verify historical availability,Some store categories can be added later; verify each category at prediction time.,"Obtain a timestamped, pre-launch store/API snapshot or an independently archived launch-era record for this AppID."
+Genres,B — potentially useful; verify historical availability,Current genre labels can change; verify labels in a dated pre-launch listing.,"Obtain a timestamped, pre-launch store/API snapshot or an independently archived launch-era record for this AppID."
+Tags,A — forbidden,Steam tags can be user-generated or changed after launch.,Exclude from all prediction inputs and target-guidance correlations.
+Screenshots,B — potentially useful; verify historical availability,This is current metadata; availability and values at prediction time are unverified.,"Obtain a timestamped, pre-launch store/API snapshot or an independently archived launch-era record for this AppID."
+Movies,B — potentially useful; verify historical availability,This is current metadata; availability and values at prediction time are unverified.,"Obtain a timestamped, pre-launch store/API snapshot or an independently archived launch-era record for this AppID."
+target_month,Target-construction metadata / not a feature,It identifies the month used to construct the outcome.,Do not include as a model input.
+target_avg_ccu,Outcome / not a feature,This is the value the future model would predict.,Do not include as a model input.
+Post-launch player activity,A — forbidden,Historical player activity is a post-launch outcome.,Do not include as a model input.
+Post-launch patch notes,A — forbidden,Patch notes describe post-launch update activity.,Keep outside the prediction feature dataset.

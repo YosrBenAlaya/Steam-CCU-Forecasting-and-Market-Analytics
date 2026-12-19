@@ -1,0 +1,9 @@
+field,nonmissing_cells,missing_cells,explicit_empty_lists,cells_with_multiple_items,mean_items_per_nonmissing_cell,median_items_per_nonmissing_cell,maximum_items_in_a_cell,distinct_items,items_used_once,nonliteral_list_fallback_cells,parser_note
+Supported languages,5482,0,0,3430,5.857898577161619,3.0,102,106,2,22,Language lists use literal parsing with a quoted-item fallback; other list fields use comma separators.
+Full audio languages,5482,0,2410,1964,1.96917183509668,1.0,102,106,2,20,Language lists use literal parsing with a quoted-item fallback; other list fields use comma separators.
+Developers,5464,18,0,723,1.170571010248902,1.0,12,4319,3463,0,Language lists use literal parsing with a quoted-item fallback; other list fields use comma separators.
+Publishers,5440,42,0,544,1.1143382352941176,1.0,5,3100,2416,0,Language lists use literal parsing with a quoted-item fallback; other list fields use comma separators.
+Categories,5431,51,0,5349,6.630086540232002,6.0,28,56,0,0,Language lists use literal parsing with a quoted-item fallback; other list fields use comma separators.
+Genres,5477,5,0,4554,2.7500456454263285,3.0,11,28,1,0,Language lists use literal parsing with a quoted-item fallback; other list fields use comma separators.
+Tags,5458,24,0,5434,13.987541223891535,17.0,20,443,8,0,Language lists use literal parsing with a quoted-item fallback; other list fields use comma separators.
+Screenshots,5482,0,0,5481,10.856986501276907,9.0,163,59518,59518,0,Language lists use literal parsing with a quoted-item fallback; other list fields use comma separators.

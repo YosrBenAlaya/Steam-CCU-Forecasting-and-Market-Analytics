@@ -1,0 +1,6 @@
+field,n_complete_pairs,spearman_rho,p_value_two_sided,availability_classification,interpretation,p_value_holm_adjusted
+Price,5482,0.14711963952086138,6.647543807631067e-28,B — potentially useful; verify historical availability,Exploratory association only; not causal and not feature approval.,2.659017523052427e-27
+Required age,5482,0.23805674610375618,1.7047143739722467e-71,B — potentially useful; verify historical availability,Exploratory association only; not causal and not feature approval.,8.523571869861234e-71
+Developer count,5464,0.1056478863541994,4.897937310636566e-15,B — potentially useful; verify historical availability,Exploratory association only; not causal and not feature approval.,1.4693811931909698e-14
+Publisher count,5440,0.10063909312338135,1.0071456202117551e-13,B — potentially useful; verify historical availability,Exploratory association only; not causal and not feature approval.,2.0142912404235101e-13
+Release year,5482,-0.0008703461630050236,0.9486308627076381,B — potentially useful; verify historical availability,Exploratory association only; not causal and not feature approval.,0.9486308627076381
