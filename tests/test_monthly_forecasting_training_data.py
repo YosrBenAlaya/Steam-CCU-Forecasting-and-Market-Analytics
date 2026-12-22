@@ -294,6 +294,41 @@ class MonthlyForecastingTrainingDataTests(unittest.TestCase):
             self.assertEqual(dataset_path.read_bytes(), b"keep existing")
             self.assertFalse(report_dir.exists())
 
+    def test_save_allows_overwriting_custom_dataset_when_enabled_but_protects_reports(self):
+        result = MonthlyForecastingTrainingDataResult(
+            dataset=pd.DataFrame(columns=DATASET_COLUMNS),
+            validation_summary=pd.DataFrame(columns=["check", "value", "details"]),
+            validation_issues=pd.DataFrame(columns=[
+                "source", "row_index", "AppID", "month", "issue", "details",
+            ]),
+            split_summary=pd.DataFrame(),
+        )
+
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            dataset_path = root / "custom_training.csv"
+            report_dir = root / "reports"
+            dataset_path.write_bytes(b"old dataset")
+
+            save_monthly_forecasting_training_data(
+                result,
+                dataset_path=dataset_path,
+                report_dir=report_dir,
+                overwrite_dataset=True,
+            )
+            self.assertNotEqual(dataset_path.read_bytes(), b"old dataset")
+            self.assertTrue((report_dir / "validation_summary.csv").exists())
+
+            dataset_path.write_bytes(b"replace again")
+            with self.assertRaises(FileExistsError):
+                save_monthly_forecasting_training_data(
+                    result,
+                    dataset_path=dataset_path,
+                    report_dir=report_dir,
+                    overwrite_dataset=True,
+                )
+            self.assertEqual(dataset_path.read_bytes(), b"replace again")
+
     def test_minimum_history_must_be_positive(self):
         with self.assertRaisesRegex(ValueError, "at least one"):
             _build(

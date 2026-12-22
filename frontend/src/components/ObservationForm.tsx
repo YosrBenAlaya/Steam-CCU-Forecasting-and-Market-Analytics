@@ -3,6 +3,7 @@ import { useOptionalWorkspaceResults } from "../context/workspace-results-contex
 import {
   API,
   ApiError,
+  checkApiHealth,
   predictNextMonth,
   type ApiErrorKind,
   type PredictionRequestBody,
@@ -15,6 +16,7 @@ import {
   isDraftIncomplete,
   removeObservationDraft,
   requiredRecentWindow,
+  updateObservationDraft,
   validatePredictionForm,
   type ObservationDraft,
 } from "../lib/observations";
@@ -165,6 +167,8 @@ function ForecastHistoryPreview({
   );
 }
 
+type ApiConnectionStatus = "unchecked" | "connected" | "unavailable";
+
 export function ObservationForm({
   audience,
 }: {
@@ -181,13 +185,42 @@ export function ObservationForm({
     null,
   );
   const [apiError, setApiError] = useState<RequestErrorState | null>(null);
+  const [apiConnectionStatus, setApiConnectionStatus] =
+    useState<ApiConnectionStatus>("unchecked");
   const resultPanelRef = useRef<HTMLDivElement>(null);
   const formAlertRef = useRef<HTMLDivElement>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
   const inFlightRef = useRef(false);
 
   useEffect(() => {
+    const healthController = new AbortController();
+
+    async function verifyApiHealth() {
+      try {
+        const result = await checkApiHealth(healthController.signal);
+        if (healthController.signal.aborted) {
+          return;
+        }
+        setApiConnectionStatus(
+          result.status.trim().toLowerCase() === "ok"
+            ? "connected"
+            : "unavailable",
+        );
+      } catch (error) {
+        if (
+          healthController.signal.aborted ||
+          (error instanceof DOMException && error.name === "AbortError")
+        ) {
+          return;
+        }
+        setApiConnectionStatus("unavailable");
+      }
+    }
+
+    void verifyApiHealth();
+
     return () => {
+      healthController.abort();
       abortControllerRef.current?.abort();
     };
   }, []);
@@ -210,18 +243,10 @@ export function ObservationForm({
 
   function updateDraft(id: string, patch: Partial<ObservationDraft>) {
     clearResultState();
-    let updatedDraft: ObservationDraft | undefined;
-    setDrafts((current) =>
-      current.map((draft) => {
-        if (draft.id !== id) {
-          return draft;
-        }
-        updatedDraft = { ...draft, ...patch };
-        return updatedDraft;
-      }),
-    );
+    const { updated } = updateObservationDraft(drafts, id, patch);
+    setDrafts((current) => updateObservationDraft(current, id, patch).drafts);
 
-    if (pendingIds.has(id) && updatedDraft && !isDraftIncomplete(updatedDraft)) {
+    if (pendingIds.has(id) && updated && !isDraftIncomplete(updated)) {
       setPendingIds((current) => {
         if (!current.has(id)) {
           return current;
@@ -300,6 +325,7 @@ export function ObservationForm({
 
     try {
       const response = await predictNextMonth(requestBody, controller.signal);
+      setApiConnectionStatus("connected");
       setPrediction(response);
       workspaceResults?.saveForecast(requestBody, response);
       scrollIntoViewNearest(resultPanelRef.current);
@@ -308,6 +334,9 @@ export function ObservationForm({
         return;
       }
       if (error instanceof ApiError) {
+        if (error.kind === "network" || error.kind === "unavailable") {
+          setApiConnectionStatus("unavailable");
+        }
         setApiError({
           kind: error.kind,
           status: error.status,
@@ -403,16 +432,24 @@ export function ObservationForm({
             tone={
               isSubmitting
                 ? "loading"
-                : apiError?.kind === "network" || apiError?.kind === "unavailable"
+                : apiError?.kind === "network" ||
+                    apiError?.kind === "unavailable" ||
+                    apiConnectionStatus === "unavailable"
                   ? "error"
-                  : "success"
+                  : apiConnectionStatus === "connected" || prediction !== null
+                    ? "success"
+                    : "neutral"
             }
           >
             {isSubmitting
               ? "Sending"
-              : apiError?.kind === "network" || apiError?.kind === "unavailable"
+              : apiError?.kind === "network" ||
+                  apiError?.kind === "unavailable" ||
+                  apiConnectionStatus === "unavailable"
                 ? "API unavailable"
-                : "API connected"}
+                : apiConnectionStatus === "connected" || prediction !== null
+                  ? "API connected"
+                  : "Not checked"}
           </ResultBadge>
         </div>
 

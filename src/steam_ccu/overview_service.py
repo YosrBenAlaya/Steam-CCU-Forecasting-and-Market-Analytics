@@ -242,9 +242,14 @@ def _load_dataset_statistics(
     integrity = integrity or {}
     validation = validation or {}
 
+    integrity_row_count = _parse_int(integrity.get("row_count"))
+
     stats = DatasetStatistics(
-        consecutive_monthly_pairs=_parse_int(integrity.get("row_count"))
-        or _parse_int(validation.get("consecutive_input_target_pairs")),
+        consecutive_monthly_pairs=(
+            integrity_row_count
+            if integrity_row_count is not None
+            else _parse_int(validation.get("consecutive_input_target_pairs"))
+        ),
         distinct_games_with_pairs=_parse_int(integrity.get("unique_appids")),
         input_month_min=_parse_text(integrity.get("input_month_minimum")),
         input_month_max=_parse_text(integrity.get("input_month_maximum")),

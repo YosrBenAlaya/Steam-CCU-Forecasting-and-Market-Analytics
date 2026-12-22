@@ -24,6 +24,7 @@ from src.steam_ccu.game_recommendations import (
     recommend_for_profile,
     recommend_similar_games,
 )
+from src.steam_ccu.recommendation_catalog_store import RecommendationCatalogMissing
 from src.steam_ccu.monthly_forecasting_service import (
     predict_next_month_ccu,
 )
@@ -481,6 +482,27 @@ def health() -> Dict[str, str]:
     return {"status": "ok"}
 
 
+def _raise_catalog_http_error(error: Exception) -> None:
+    """Map catalog failures to the existing HTTP status codes.
+
+    A missing production runtime catalog names that artifact. Other missing-file
+    errors stay generic so local filesystem paths are not returned to clients.
+    """
+    if isinstance(error, RecommendationCatalogMissing):
+        raise HTTPException(
+            status_code=503,
+            detail=error.public_detail,
+        ) from None
+    if isinstance(error, FileNotFoundError):
+        raise HTTPException(
+            status_code=503,
+            detail="Game recommendation catalog is unavailable.",
+        ) from None
+    if isinstance(error, (TypeError, ValueError)):
+        raise HTTPException(status_code=422, detail=str(error)) from error
+    raise error
+
+
 @app.post("/api/predict")
 def predict(request: PredictionRequest) -> Dict[str, object]:
     if not request.game_name.strip():
@@ -511,16 +533,8 @@ def game_metadata_options() -> MetadataOptionsResponse:
     try:
         catalog = get_recommendation_catalog()
         options = catalog.get_metadata_options()
-    except FileNotFoundError:
-        raise HTTPException(
-            status_code=503,
-            detail="Game recommendation catalog is unavailable.",
-        ) from None
-    except (TypeError, ValueError) as error:
-        raise HTTPException(
-            status_code=422,
-            detail=str(error),
-        ) from error
+    except (FileNotFoundError, TypeError, ValueError) as error:
+        _raise_catalog_http_error(error)
 
     return MetadataOptionsResponse(
         genres=list(options.genres),
@@ -563,16 +577,8 @@ def profile_recommendations(
             profile,
             comparison_period=request.comparison_period,
         )
-    except FileNotFoundError:
-        raise HTTPException(
-            status_code=503,
-            detail="Game recommendation catalog is unavailable.",
-        ) from None
-    except (TypeError, ValueError) as error:
-        raise HTTPException(
-            status_code=422,
-            detail=str(error),
-        ) from error
+    except (FileNotFoundError, TypeError, ValueError) as error:
+        _raise_catalog_http_error(error)
 
     return ProfileRecommendationsResponse(
         input_profile=GameProfileSummaryResponse(
@@ -681,16 +687,8 @@ def search_games(
     try:
         catalog = get_recommendation_catalog()
         lookup = lookup_game(catalog, q)
-    except FileNotFoundError:
-        raise HTTPException(
-            status_code=503,
-            detail="Game recommendation catalog is unavailable.",
-        ) from None
-    except (TypeError, ValueError) as error:
-        raise HTTPException(
-            status_code=422,
-            detail=str(error),
-        ) from error
+    except (FileNotFoundError, TypeError, ValueError) as error:
+        _raise_catalog_http_error(error)
 
     return GameSearchResponse(
         status=lookup.status,
@@ -712,16 +710,8 @@ def game_recommendations(
     try:
         catalog = get_recommendation_catalog()
         result = recommend_similar_games(catalog, app_id=app_id, limit=limit)
-    except FileNotFoundError:
-        raise HTTPException(
-            status_code=503,
-            detail="Game recommendation catalog is unavailable.",
-        ) from None
-    except (TypeError, ValueError) as error:
-        raise HTTPException(
-            status_code=422,
-            detail=str(error),
-        ) from error
+    except (FileNotFoundError, TypeError, ValueError) as error:
+        _raise_catalog_http_error(error)
 
     if result.lookup.status == "not_found" or result.lookup.game is None:
         raise HTTPException(

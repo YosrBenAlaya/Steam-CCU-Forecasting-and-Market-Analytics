@@ -242,6 +242,8 @@ await withFrontendModules(
           html,
           /http:\/\/localhost:8000\/api\/games\/\{app_id\}\/recommendations/,
         );
+        assert.match(html, /src\/steam_ccu\/api\.py/);
+        assert.doesNotMatch(html, /launch_advisor/);
         assert.match(html, /Chronological dataset splits/);
       });
     });

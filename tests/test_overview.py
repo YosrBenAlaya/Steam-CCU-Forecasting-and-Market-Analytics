@@ -218,6 +218,30 @@ class OverviewServiceTests(unittest.TestCase):
             any("Production forecasting model artifact is unavailable" in w for w in result.warnings)
         )
 
+    def test_preserves_genuine_zero_consecutive_monthly_pairs_from_integrity(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            paths = _write_valid_fixtures(root)
+            paths["dataset_integrity_path"].write_text(
+                "metric,value\n"
+                "row_count,0\n"
+                "unique_appids,0\n",
+                encoding="utf-8",
+            )
+            paths["validation_summary_path"].write_text(
+                "check,value,details\n"
+                "consecutive_input_target_pairs,999,\n",
+                encoding="utf-8",
+            )
+            with patch(
+                LOAD_PREDICTOR_PATH,
+                return_value=_FakePredictor(_sample_metadata()),
+            ):
+                result = get_overview_summary(**paths)
+
+        self.assertIsNotNone(result.dataset_statistics)
+        self.assertEqual(result.dataset_statistics.consecutive_monthly_pairs, 0)
+
 
 class OverviewApiTests(unittest.TestCase):
     def test_overview_endpoint_returns_expected_json_structure(self) -> None:

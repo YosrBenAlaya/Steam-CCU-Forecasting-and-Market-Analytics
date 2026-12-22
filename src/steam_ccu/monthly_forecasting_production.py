@@ -1,7 +1,7 @@
 """Train and serve the deployable monthly CCU production predictor."""
 
 from pathlib import Path
-from typing import Dict, Optional, Union
+from typing import Dict, Optional, Sequence, Union
 
 import joblib
 import numpy as np
@@ -44,8 +44,24 @@ EXTRA_TREES_PARAMETERS = {
 }
 
 
+def _coerce_numeric_columns(
+    frame: pd.DataFrame,
+    columns: Sequence[str],
+) -> pd.DataFrame:
+    """Convert selected feature columns to numeric, turning invalid values to NaN."""
+    coerced = frame.copy()
+    for column in columns:
+        coerced[column] = pd.to_numeric(coerced[column], errors="coerce")
+    return coerced
+
+
 class ProductionForecastingPredictor:
-    """Deployable wrapper for shared client feature construction."""
+    """Deployable wrapper for shared client feature construction.
+
+    Note: The class name, module path, and serialized attributes (including
+    ``training_rows_``) are stored inside ``final_model.joblib`` and must not
+    be renamed without retraining and replacing the saved artifact.
+    """
 
     def __init__(
         self,
@@ -64,6 +80,7 @@ class ProductionForecastingPredictor:
 
     @property
     def metadata(self) -> Dict[str, object]:
+        """Return JSON-serializable model configuration details for API reporting."""
         return {
             "model_name": self.model_name,
             "feature_configuration": self.feature_configuration,
@@ -92,13 +109,13 @@ class ProductionForecastingPredictor:
                 + ", ".join(sorted(missing))
             )
 
-        selected = features.loc[list(self.feature_columns)].to_frame().T
-        for column in self.feature_columns:
-            selected[column] = pd.to_numeric(
-                selected[column],
-                errors="coerce",
-            )
+        # Preserve exact training column order expected by the scikit-learn pipeline.
+        selected = _coerce_numeric_columns(
+            features.loc[list(self.feature_columns)].to_frame().T,
+            self.feature_columns,
+        )
 
+        # Validate both log1p predictions and expm1 outputs before returning CCU values.
         transformed = np.asarray(
             self.pipeline.predict(selected),
             dtype=float,
@@ -106,6 +123,7 @@ class ProductionForecastingPredictor:
         if not np.isfinite(transformed).all():
             raise ValueError("Model produced non-finite log1p predictions.")
 
+        # Invert the log1p training target transform and prevent negative CCU predictions.
         predictions = np.expm1(transformed)
         if not np.isfinite(predictions).all():
             raise ValueError("Inverse transformation produced non-finite predictions.")
@@ -121,10 +139,7 @@ def select_production_features(data: pd.DataFrame) -> pd.DataFrame:
             "Dataset is missing production features: "
             + ", ".join(sorted(missing))
         )
-    selected = data.loc[:, list(columns)].copy()
-    for column in columns:
-        selected[column] = pd.to_numeric(selected[column], errors="coerce")
-    return selected
+    return _coerce_numeric_columns(data.loc[:, list(columns)], columns)
 
 
 def build_production_pipeline() -> Pipeline:
@@ -132,6 +147,7 @@ def build_production_pipeline() -> Pipeline:
     return Pipeline([
         (
             "imputer",
+            # Keep empty columns so valid NaNs (e.g. pct_change_1m after 0 CCU) never drop features.
             SimpleImputer(strategy="median", keep_empty_features=True),
         ),
         (
@@ -148,6 +164,7 @@ def train_production_predictor(
     source_path = Path(dataset_path) if dataset_path else DATASET_PATH
     data = pd.read_csv(source_path)
     splits = chronological_split(data)
+    # Combine training and validation for deployment while leaving the test split held out.
     combined = pd.concat(
         [splits["training"], splits["validation"]],
         ignore_index=True,
@@ -164,6 +181,7 @@ def train_production_predictor(
         raise ValueError("Production targets must be nonnegative.")
 
     pipeline = build_production_pipeline()
+    # Fit on log1p(target) to handle heavy CCU skew while preserving genuine zero values.
     pipeline.fit(features, np.log1p(targets))
     return ProductionForecastingPredictor(
         pipeline=pipeline,

@@ -888,6 +888,41 @@ class GameRecommendationsTests(unittest.TestCase):
             any("No games with usable historical post-launch CCU data" in w for w in empty_result.warnings)
         )
 
+    def test_load_games_for_catalog_rejects_empty_csv(self) -> None:
+        from src.steam_ccu.game_recommendations import _load_games_for_catalog
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            empty_csv = Path(tmpdir) / "empty.csv"
+            empty_csv.write_text("", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "empty or missing a header row"):
+                _load_games_for_catalog(empty_csv)
+
+            blank_csv = Path(tmpdir) / "blank.csv"
+            blank_csv.write_text("\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "empty or missing a header row"):
+                _load_games_for_catalog(blank_csv)
+
+    def test_score_weighted_jaccard_returns_empty_for_zero_active_weight(self) -> None:
+        from src.steam_ccu.game_recommendations import _score_weighted_jaccard
+
+        games = pd.DataFrame([
+            {
+                "AppID": 1,
+                "Name": "Alpha",
+                "Genres": "Action",
+                "Categories": "Single-player",
+                "Tags": "Indie",
+            },
+        ])
+        monthly = pd.DataFrame(columns=["steam_appid", "month", "avg_players"])
+        catalog = build_recommendation_catalog(games, monthly)
+
+        self.assertEqual(
+            _score_weighted_jaccard(catalog, [("tags", 0.0, ("indie",))]),
+            [],
+        )
+        self.assertEqual(_score_weighted_jaccard(catalog, []), [])
+
 
 if __name__ == "__main__":
     unittest.main()

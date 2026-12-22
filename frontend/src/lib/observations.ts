@@ -185,6 +185,22 @@ export function removeObservationDraft(
   return drafts.filter((draft) => draft.id !== id);
 }
 
+export function updateObservationDraft(
+  drafts: readonly ObservationDraft[],
+  id: string,
+  patch: Partial<ObservationDraft>,
+): { drafts: ObservationDraft[]; updated: ObservationDraft | undefined } {
+  let updated: ObservationDraft | undefined;
+  const nextDrafts = drafts.map((draft) => {
+    if (draft.id !== id) {
+      return draft;
+    }
+    updated = { ...draft, ...patch };
+    return updated;
+  });
+  return { drafts: nextDrafts, updated };
+}
+
 export function isDraftIncomplete(draft: ObservationDraft): boolean {
   const hasMonth = draft.month.trim() !== "";
   const hasAvg = draft.avgPlayers.trim() !== "";

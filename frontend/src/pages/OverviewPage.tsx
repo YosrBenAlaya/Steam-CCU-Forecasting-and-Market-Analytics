@@ -876,7 +876,7 @@ export function OverviewPage() {
         <Panel className="p-5 lg:col-span-2">
           <PanelTitle
             title="API endpoints"
-            detail="Active FastAPI routes registered in src/launch_advisor/api.py."
+            detail="Active FastAPI routes registered in src/steam_ccu/api.py."
             action={
               <StatusPill
                 tone={

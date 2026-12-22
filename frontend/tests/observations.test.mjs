@@ -21,6 +21,7 @@ await withFrontendModules(
       appendObservationDraft,
       createInitialDrafts,
       removeObservationDraft,
+      updateObservationDraft,
       validatePredictionForm,
     } = observations;
 
@@ -234,12 +235,42 @@ await withFrontendModules(
         assert.equal(added.month, "2026-06");
       });
 
+      it("updates a draft immutably and returns the updated entry", () => {
+        const drafts = makeDrafts([
+          ["2025-11", "100"],
+          ["2025-12", ""],
+        ]);
+
+        const { drafts: nextDrafts, updated } = updateObservationDraft(
+          drafts,
+          "row-2",
+          { avgPlayers: "250" },
+        );
+        assert.notEqual(nextDrafts, drafts);
+        assert.equal(drafts[1].avgPlayers, "");
+        assert.equal(nextDrafts[0], drafts[0]);
+        assert.deepEqual(updated, {
+          id: "row-2",
+          month: "2025-12",
+          avgPlayers: "250",
+        });
+        assert.deepEqual(nextDrafts[1], updated);
+
+        const missing = updateObservationDraft(drafts, "missing-row", {
+          avgPlayers: "300",
+        });
+        assert.equal(missing.updated, undefined);
+        assert.deepEqual(missing.drafts, drafts);
+      });
+
       it("renders ObservationForm cleanly for client and administrator views", () => {
         const clientHtml = renderToStaticMarkup(
           createElement(formModule.ObservationForm, { audience: "client" }),
         );
         assert.match(clientHtml, /Monthly history/);
         assert.match(clientHtml, /Request prediction/);
+        assert.match(clientHtml, /Not checked/);
+        assert.doesNotMatch(clientHtml, /API connected/);
         assert.doesNotMatch(clientHtml, /Service contract/);
 
         const adminHtml = renderToStaticMarkup(
@@ -248,6 +279,8 @@ await withFrontendModules(
           }),
         );
         assert.match(adminHtml, /Service contract/);
+        assert.match(adminHtml, /Not checked/);
+        assert.doesNotMatch(adminHtml, /API connected/);
       });
     });
   },

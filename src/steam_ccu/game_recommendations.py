@@ -34,6 +34,9 @@ FIELD_WEIGHTS: Dict[str, float] = {
     "genres": 0.30,
     "categories": 0.20,
 }
+# Positions of normalized token counts inside scoring_profile().
+# The order is genres, categories, tags.
+_SCORING_COUNT_INDEX = {"genres": 0, "categories": 1, "tags": 2}
 
 MINIMUM_CONFIDENT_METADATA_TOKENS = 3
 
@@ -344,6 +347,38 @@ class GameCatalog:
         records = [self._games_by_id[app_id] for app_id in app_ids]
         records.sort(key=lambda item: (not item.has_ccu_history, item.app_id))
         return tuple(records)
+
+    def scoring_profile(
+        self,
+        app_id: int,
+    ) -> Optional[Tuple[bool, Tuple[int, int, int]]]:
+        """Return CCU flag and normalized token counts for one catalog game.
+
+        Counts are ``(genres, categories, tags)``. They are the lengths of the
+        same normalized tokens used by the weighted Jaccard score, so ranking
+        does not change when those lengths are read from the runtime database.
+        """
+        record = self.get_game(app_id)
+        if record is None:
+            return None
+        return (
+            record.has_ccu_history,
+            (
+                len(record._norm_genres),
+                len(record._norm_categories),
+                len(record._norm_tags),
+            ),
+        )
+
+    def export_runtime_snapshot(self) -> Dict[str, object]:
+        """Return the prepared values that the runtime database must preserve."""
+        return {
+            "games": self._games_by_id,
+            "ccu_by_id": self._ccu_by_id,
+            "conflicts_by_id": self._ccu_conflicts_by_id,
+            "post_launch_ids": self._post_launch_ccu_ids,
+            "metadata_options": self.get_metadata_options(),
+        }
 
 
 def _normalize_multilabel(value: object) -> Tuple[Tuple[str, ...], Tuple[str, ...]]:
@@ -676,22 +711,74 @@ def _cached_catalog(games_path_str: str, monthly_path_str: str) -> GameCatalog:
     return build_recommendation_catalog(games_df, monthly_df)
 
 
+# Open runtime catalogs are tracked so tests can close the SQLite file on Windows.
+_OPEN_RUNTIME_CATALOGS: List[object] = []
+
+
+@lru_cache(maxsize=4)
+def _cached_runtime_catalog(catalog_path_str: str) -> object:
+    """Open the compact runtime catalog and remember it so the cache can close it."""
+    from src.steam_ccu.recommendation_catalog_store import open_runtime_catalog
+
+    catalog = open_runtime_catalog(Path(catalog_path_str))
+    _OPEN_RUNTIME_CATALOGS.append(catalog)
+    return catalog
+
+
 def get_recommendation_catalog(
     games_path: Optional[Union[str, Path]] = None,
     monthly_path: Optional[Union[str, Path]] = None,
+    catalog_path: Optional[Union[str, Path]] = None,
 ) -> GameCatalog:
-    """Load and cache the prepared game catalog in memory."""
-    resolved_games = (
-        Path(games_path) if games_path is not None else GAMES_PATH
+    """Load and cache the recommendation catalog.
+
+    Explicit CSV paths keep the original local-development and test behavior.
+    The normal API path uses ``data/processed/recommendation_catalog.sqlite``
+    when that file exists, so startup does not read the raw CSV files.
+
+    In production, a missing runtime database is an error. Development can
+    still fall back to the raw CSV files when the database has not been built.
+    """
+    # Imported lazily so this module and the store module do not import each other at startup.
+    from src.steam_ccu.recommendation_catalog_store import (
+        RECOMMENDATION_CATALOG_DB,
+        RecommendationCatalogMissing,
+        is_production_runtime,
+    )
+
+    if games_path is not None or monthly_path is not None:
+        resolved_games = (
+            Path(games_path) if games_path is not None else GAMES_PATH
+        ).resolve()
+        resolved_monthly = (
+            Path(monthly_path) if monthly_path is not None else MONTHLY_PATH
+        ).resolve()
+        return _cached_catalog(str(resolved_games), str(resolved_monthly))
+
+    selected_catalog = (
+        Path(catalog_path) if catalog_path is not None else RECOMMENDATION_CATALOG_DB
     ).resolve()
-    resolved_monthly = (
-        Path(monthly_path) if monthly_path is not None else MONTHLY_PATH
-    ).resolve()
+    if selected_catalog.is_file():
+        return _cached_runtime_catalog(str(selected_catalog))  # type: ignore[return-value]
+
+    # A caller that names a database, or a production process, must not quietly
+    # read the hundreds-of-megabytes raw CSV files instead.
+    if catalog_path is not None or is_production_runtime():
+        raise RecommendationCatalogMissing(selected_catalog)
+
+    resolved_games = GAMES_PATH.resolve()
+    resolved_monthly = MONTHLY_PATH.resolve()
     return _cached_catalog(str(resolved_games), str(resolved_monthly))
 
 
 def clear_recommendation_catalog_cache() -> None:
-    """Clear the cached GameCatalog instances."""
+    """Clear cached CSV catalogs and close cached runtime databases."""
+    for catalog in _OPEN_RUNTIME_CATALOGS:
+        close = getattr(catalog, "close", None)
+        if close is not None:
+            close()
+    _OPEN_RUNTIME_CATALOGS.clear()
+    _cached_runtime_catalog.cache_clear()
     _cached_catalog.cache_clear()
 
 
@@ -908,9 +995,12 @@ def _score_weighted_jaccard(
 
     scored: List[Tuple[float, int, bool, int]] = []
     for candidate_id in candidate_ids:
-        candidate = catalog.get_game(candidate_id)
-        if candidate is None:
+        # Same inputs as reading the candidate record: a missing game is
+        # skipped, and each count is len(normalized tokens) for that field.
+        profile = catalog.scoring_profile(candidate_id)
+        if profile is None:
             continue
+        has_ccu_history, token_counts = profile
 
         weighted_sum = 0.0
         total_shared = 0
@@ -918,8 +1008,8 @@ def _score_weighted_jaccard(
             overlap = overlap_by_field[field].get(candidate_id, 0)
             if overlap <= 0:
                 continue
-            _, candidate_tokens = _field_tokens(candidate, field)
-            union_size = len(selected_tokens) + len(candidate_tokens) - overlap
+            candidate_token_count = token_counts[_SCORING_COUNT_INDEX[field]]
+            union_size = len(selected_tokens) + candidate_token_count - overlap
             if union_size > 0:
                 weighted_sum += weight * (overlap / union_size)
                 total_shared += overlap
@@ -931,7 +1021,7 @@ def _score_weighted_jaccard(
         scored.append((
             similarity_score,
             total_shared,
-            candidate.has_ccu_history,
+            has_ccu_history,
             candidate_id,
         ))
 

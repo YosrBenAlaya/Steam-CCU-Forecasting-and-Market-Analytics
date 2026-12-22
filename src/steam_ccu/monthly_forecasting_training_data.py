@@ -7,6 +7,7 @@ from typing import Dict, List, Optional, Union
 import numpy as np
 import pandas as pd
 
+# Reuse raw parsing helpers from the earlier data script to keep validation consistent.
 from src.steam_ccu import monthly_forecasting_data as legacy_data
 from src.steam_ccu.data_preparation import (
     GAMES_PATH,
@@ -28,6 +29,7 @@ REPORT_DIR = (
     / "reports"
     / "monthly_forecasting_training_v1_seasonality"
 )
+# Earlier experiment outputs are guarded so reruns cannot overwrite baseline evidence.
 LEGACY_DATASET_PATH = PROCESSED_PATH / "monthly_forecasting_dataset.csv"
 LEGACY_REPORT_DIRS = (
     PROJECT_ROOT / "reports" / "monthly_forecasting_models",
@@ -54,6 +56,7 @@ FEATURE_CONFIGURATIONS = {
         "core_plus_history_prediction_seasonality",
     )
 }
+# dict.fromkeys deduplicates feature names while preserving configuration order.
 MODEL_FEATURE_COLUMNS = tuple(dict.fromkeys(
     feature
     for features in FEATURE_CONFIGURATIONS.values()
@@ -104,6 +107,7 @@ def _append_issue(
     issue: str,
     details: str,
 ) -> None:
+    """Record one data-quality or integration issue for the validation report."""
     issues.append({
         "source": source,
         "row_index": row_index,
@@ -115,6 +119,7 @@ def _append_issue(
 
 
 def _make_split_summary(dataset: pd.DataFrame) -> pd.DataFrame:
+    """Summarize row and unique-game counts for each chronological split."""
     rows = []
     for split_name, bounds in SPLIT_BOUNDS.items():
         selected = dataset.loc[dataset["split"].eq(split_name)]
@@ -129,11 +134,12 @@ def _make_split_summary(dataset: pd.DataFrame) -> pd.DataFrame:
 
 
 def _split_for_target_months(target_months: pd.Series) -> pd.Series:
-    training_end = pd.Period("2023-09", freq="M")
-    validation_start = pd.Period("2023-10", freq="M")
-    validation_end = pd.Period("2024-09", freq="M")
-    test_start = pd.Period("2024-10", freq="M")
-    test_end = pd.Period("2025-09", freq="M")
+    """Assign each target month to its configured chronological split."""
+    training_end = pd.Period(SPLIT_BOUNDS["training"][1], freq="M")
+    validation_start = pd.Period(SPLIT_BOUNDS["validation"][0], freq="M")
+    validation_end = pd.Period(SPLIT_BOUNDS["validation"][1], freq="M")
+    test_start = pd.Period(SPLIT_BOUNDS["test"][0], freq="M")
+    test_end = pd.Period(SPLIT_BOUNDS["test"][1], freq="M")
 
     training = target_months.le(training_end)
     validation = target_months.ge(validation_start) & target_months.le(
@@ -175,6 +181,7 @@ def _validation_summary(
     issues: pd.DataFrame,
     minimum_history: int,
 ) -> pd.DataFrame:
+    """Assemble dataset row counts, exclusion totals, and issue frequencies."""
     rows = [
         ("monthly_observation_rows", len(observations), "Raw Dataset 2 rows."),
         (
@@ -289,6 +296,7 @@ def build_monthly_forecasting_training_dataset(
             + ", ".join(sorted(missing_monthly))
         )
 
+    # Stage 1: Validate raw monthly rows (AppID, month label, and average CCU).
     issues: List[Dict[str, object]] = []
     monthly = monthly_observations.copy().reset_index(drop=True)
     monthly["_source_row"] = monthly.index
@@ -348,6 +356,7 @@ def build_monthly_forecasting_training_dataset(
             "avg_players must be finite and nonnegative.",
         )
 
+    # Stage 2: Exclude all rows for duplicate (AppID, month) keys — cannot guess which is right.
     valid_keys = monthly.loc[valid_app_id & valid_month].copy()
     duplicate_mask = valid_keys.duplicated(
         ["_appid", "_period"],
@@ -377,6 +386,7 @@ def build_monthly_forecasting_training_dataset(
         unique_monthly["_avg"].notna()
     ].copy()
 
+    # Stage 3: Build shared past-only feature histories independently for each game.
     feature_rows = []
     for app_id, app_observations in valid_observations.groupby(
         "_appid",
@@ -412,11 +422,13 @@ def build_monthly_forecasting_training_dataset(
         first_observed
     )
 
+    # Stage 4: Keep only inputs with enough consecutive monthly history.
     eligible_inputs = input_rows.loc[
         input_rows["available_ccu_history_months"].ge(min_history_months)
     ].copy()
     inputs_below_minimum = len(input_rows) - len(eligible_inputs)
 
+    # Stage 5: Pair each eligible input with the exact next calendar month target.
     target_lookup = valid_observations.loc[
         :, ["_appid", "_period", "_avg"]
     ].rename(columns={
@@ -478,6 +490,7 @@ def build_monthly_forecasting_training_dataset(
 
     paired = paired.loc[paired["_target_join"].eq("both")].copy()
 
+    # Stage 6: Attach optional Dataset 1 metadata (reference only; unmatched games stay).
     metadata = legacy_data._prepare_metadata(game_metadata, issues)
     metadata = metadata.loc[
         :, ["_appid", "_metadata_name", "Release date"]
@@ -533,6 +546,7 @@ def build_monthly_forecasting_training_dataset(
             "Dataset 2 observations are retained without a Dataset 1 match.",
         )
 
+    # Stage 7: Assign chronological splits by target month and sort deterministically.
     paired["_split_month"] = paired["_target_period"]
     paired["split"] = _split_for_target_months(paired["_split_month"])
     paired["AppID"] = paired["_appid"].astype("int64")
@@ -547,6 +561,7 @@ def build_monthly_forecasting_training_dataset(
     issues_frame = pd.DataFrame(issues, columns=ISSUE_COLUMNS)
     split_summary = _make_split_summary(dataset)
 
+    # Stage 8: Assemble summary metrics and failure-reason counts.
     summary = _validation_summary(
         monthly,
         valid_app_id,
@@ -621,7 +636,11 @@ def save_monthly_forecasting_training_data(
     report_dir: Union[str, Path] = REPORT_DIR,
     overwrite_dataset: bool = False,
 ) -> None:
-    """Save versioned data and reports without replacing existing outputs."""
+    """Save versioned data and reports while protecting legacy paths and reports.
+
+    When ``overwrite_dataset=True``, a non-legacy dataset CSV may be replaced,
+    but existing validation/split report CSVs remain protected.
+    """
     dataset_path = Path(dataset_path)
     report_dir = Path(report_dir)
     if dataset_path.resolve() == LEGACY_DATASET_PATH.resolve():
@@ -640,7 +659,7 @@ def save_monthly_forecasting_training_data(
         report_dir / "validation_issues.csv",
         report_dir / "split_summary.csv",
     )
-    if not overwrite_dataset or dataset_path.resolve() != DATASET_PATH.resolve():
+    if not overwrite_dataset:
         output_paths = (dataset_path,) + output_paths
     existing = [path for path in output_paths if path.exists()]
     if existing:
@@ -651,10 +670,6 @@ def save_monthly_forecasting_training_data(
 
     dataset_path.parent.mkdir(parents=True, exist_ok=True)
     report_dir.mkdir(parents=True, exist_ok=True)
-    if dataset_path.exists() and not overwrite_dataset:
-        raise FileExistsError(
-            f"Refusing to overwrite existing output: {dataset_path}"
-        )
     result.dataset.to_csv(dataset_path, index=False)
     result.validation_summary.to_csv(
         report_dir / "validation_summary.csv",

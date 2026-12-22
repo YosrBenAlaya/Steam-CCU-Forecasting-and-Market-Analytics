@@ -1,4 +1,8 @@
-"""Shared past-only features for monthly average-CCU forecasting."""
+"""Shared past-only features for monthly average-CCU forecasting.
+
+Training and live API inference both call this module so they compute the
+exact same features, avoiding train/serve skew.
+"""
 
 from dataclasses import dataclass
 from datetime import date, datetime
@@ -42,7 +46,7 @@ FEATURE_CONFIGURATIONS: Dict[str, Tuple[str, ...]] = {
     ),
     "core_prediction_seasonality": (
         BEHAVIORAL_FEATURES + PREDICTION_SEASONALITY_FEATURES
-    ),
+    ),  # Selected production feature configuration (9 features, exact order).
     "core_plus_history_no_seasonality": (
         BEHAVIORAL_FEATURES + ("available_ccu_history_months",)
     ),
@@ -156,6 +160,7 @@ def _normalize_observations(
         raise ValueError("No observations are available through the input month.")
 
     raw_average = monthly["avg_players"]
+    # Treat blank strings as missing observations rather than invalid text or zero.
     blank_strings = raw_average.map(
         lambda value: isinstance(value, str) and not value.strip()
     )
@@ -174,9 +179,11 @@ def _normalize_observations(
 
     monthly["_average"] = numeric_average
 
+    # Duplicate rows for the same calendar month are ambiguous and cannot be merged.
     if monthly["_period"].duplicated().any():
         raise ValueError("Each calendar month may have at most one supplied row.")
 
+    # Use mergesort so row ordering stays deterministic across pandas/numpy versions.
     valid_observations = monthly.loc[monthly["_average"].notna()].sort_values(
         "_period",
         kind="mergesort",
@@ -184,6 +191,19 @@ def _normalize_observations(
     if valid_observations.empty:
         raise ValueError("At least one valid avg_players observation is required.")
     return valid_observations
+
+
+def _consecutive_run_lengths(ordinals: np.ndarray) -> np.ndarray:
+    """Count consecutive calendar months ending at each row (resets on gaps)."""
+    lengths = np.empty(len(ordinals), dtype="int64")
+    run_length = 0
+    for index, ordinal in enumerate(ordinals):
+        if index > 0 and ordinal - ordinals[index - 1] == 1:
+            run_length += 1
+        else:
+            run_length = 1
+        lengths[index] = run_length
+    return lengths
 
 
 def build_monthly_feature_history(
@@ -198,15 +218,17 @@ def build_monthly_feature_history(
     monthly = _normalize_observations(observations)
     periods = monthly["_period"].tolist()
     averages = monthly["_average"].to_numpy(dtype="float64")
+    # Integer month ordinals let diff == 1 detect consecutive months across year ends.
     ordinals = np.array([period.ordinal for period in periods], dtype="int64")
 
-    previous_averages = np.r_[np.nan, averages[:-1]]
+    previous_averages = np.concatenate(([np.nan], averages[:-1]))
     previous_two_averages = np.full(len(averages), np.nan, dtype="float64")
     if len(averages) > 2:
         previous_two_averages[2:] = averages[:-2]
-    consecutive_previous = np.r_[False, np.diff(ordinals) == 1]
+    consecutive_previous = np.concatenate(([False], np.diff(ordinals) == 1))
     consecutive_two_back = np.zeros(len(averages), dtype=bool)
     if len(averages) > 2:
+        # Require both prior steps to be contiguous so gaps are never bridged.
         consecutive_two_back[2:] = (
             consecutive_previous[2:]
             & (ordinals[2:] - ordinals[:-2] == 2)
@@ -214,6 +236,7 @@ def build_monthly_feature_history(
 
     lag_average = np.where(consecutive_previous, previous_averages, np.nan)
     change = averages - lag_average
+    # Leave pct_change_1m as NaN when prior CCU is genuine 0 to avoid division by zero.
     percent_change = np.divide(
         change,
         lag_average,
@@ -231,16 +254,10 @@ def build_monthly_feature_history(
     mean_three_months[~consecutive_two_back] = np.nan
     trend_three_months[~consecutive_two_back] = np.nan
 
-    run_breaks = np.r_[True, np.diff(ordinals) != 1]
-    run_ids = np.cumsum(run_breaks)
-    available_history = (
-        pd.Series(1, index=np.arange(len(monthly)))
-        .groupby(run_ids)
-        .cumsum()
-        .to_numpy(dtype="int64")
-    )
+    available_history = _consecutive_run_lengths(ordinals)
     total_available = np.arange(1, len(monthly) + 1, dtype="int64")
 
+    # Cyclical sin/cos encoding places December adjacent to January on a circle.
     input_month_numbers = np.array([period.month for period in periods])
     prediction_month_numbers = np.array([
         (period + 1).month for period in periods
@@ -306,6 +323,7 @@ def build_monthly_features(
     requested_month = (
         _parse_month(input_month) if input_month is not None else None
     )
+    # Filter through requested_month before computing features to prevent future leakage.
     monthly = _normalize_observations(observations, requested_month)
     history = build_monthly_feature_history(monthly, launch_date)
     if requested_month is None:
