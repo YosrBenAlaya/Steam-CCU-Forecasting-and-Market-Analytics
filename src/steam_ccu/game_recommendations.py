@@ -666,7 +666,10 @@ def build_recommendation_catalog(
 def _load_games_for_catalog(games_path: Path) -> pd.DataFrame:
     """Load recommendation columns from games.csv, handling its header."""
     with games_path.open("r", encoding="utf-8-sig", newline="") as handle:
-        headers = next(csv.reader(handle))
+        headers = next(csv.reader(handle), None)
+
+    if not headers or not any(header.strip() for header in headers):
+        raise ValueError("CSV file is empty or missing a header row")
 
     malformed_header = "DiscountDLC count"
     if malformed_header in headers:
@@ -976,6 +979,9 @@ def _score_weighted_jaccard(
 ) -> List[Tuple[float, int, bool, int]]:
     """Score catalog games with weighted Jaccard similarity (tags 50%, genres 30%, categories 20%)."""
     total_active_weight = sum(weight for _, weight, _ in active_fields)
+    if total_active_weight <= 0:
+        return []
+
     overlap_by_field: Dict[str, Dict[int, int]] = {}
     candidate_ids: set[int] = set()
 
